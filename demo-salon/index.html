@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Салон красоты «Ольха» — демо-пример студии Yav AI</title>
+<meta name="description" content="Демо-пример сайта салона красоты от студии Yav AI. Салон, цены, адрес и контакты вымышлены.">
+<link rel="canonical" href="https://yavai.ru/demo-salon/">
+<meta name="theme-color" content="#EFEAE1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-bar" role="note"><b>Демо-пример</b> студии Yav AI. Салон «Ольха», цены, адрес и контакты вымышлены. <a href="../#work">← Вернуться к работам</a></div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#">Ольха<small>салон красоты</small></a>
+    <nav class="links"><a href="#services">Услуги и цены</a><a href="#visit">Как проходит визит</a><a href="#contacts">Контакты</a></nav>
+    <a class="btn btn-s" href="#book">Записаться</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="kicker">Волосы · ногти · брови · уход</p>
+      <h1>Красота <i>без суеты</i></h1>
+      <p class="lead">Тихий салон, где мастер не торопится, а вы не ждёте в очереди. Выберите услугу — время подберём за пару минут.</p>
+      <div class="cta"><a class="btn" href="#book">Записаться онлайн</a><a class="btn btn-ghost" href="#services">Смотреть цены</a></div>
+      <ul class="hero-meta"><li><b>10:00–21:00</b>ежедневно</li><li><b>4 направления</b>в одном месте</li><li><b>Скидка 10%</b>на первый визит</li></ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="arch a1"></div><div class="arch a2"></div><div class="arch a3"></div>
+      <svg class="branch" viewBox="0 0 220 420" fill="none">
+        <path d="M110 410 C112 330 100 250 118 170 C128 120 120 60 104 12" stroke="currentColor" stroke-width="1.6"/>
+        <g fill="currentColor" fill-opacity=".9">
+          <ellipse cx="88" cy="360" rx="26" ry="9" transform="rotate(-28 88 360)"/>
+          <ellipse cx="136" cy="318" rx="28" ry="9" transform="rotate(24 136 318)"/>
+          <ellipse cx="84" cy="270" rx="27" ry="9" transform="rotate(-34 84 270)"/>
+          <ellipse cx="140" cy="226" rx="26" ry="8.5" transform="rotate(30 140 226)"/>
+          <ellipse cx="94" cy="176" rx="24" ry="8" transform="rotate(-30 94 176)"/>
+          <ellipse cx="138" cy="130" rx="23" ry="8" transform="rotate(26 138 130)"/>
+          <ellipse cx="92" cy="86" rx="21" ry="7.5" transform="rotate(-36 92 86)"/>
+          <ellipse cx="124" cy="46" rx="18" ry="6.5" transform="rotate(30 124 46)"/>
+        </g>
+      </svg>
+      <p class="art-note">ул. Примерная, 1 · вымышленный адрес</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head"><h2>Услуги <i>и цены</i></h2><p>Нажмите «Выбрать» — услуга сразу появится в заявке.</p></div>
+    <div class="tabs" role="tablist" aria-label="Направления">
+      <button role="tab" aria-selected="true" aria-controls="t-hair" id="b-hair">Волосы</button>
+      <button role="tab" aria-selected="false" aria-controls="t-nails" id="b-nails" tabindex="-1">Ногти</button>
+      <button role="tab" aria-selected="false" aria-controls="t-brows" id="b-brows" tabindex="-1">Брови и ресницы</button>
+      <button role="tab" aria-selected="false" aria-controls="t-care" id="b-care" tabindex="-1">Уход</button>
+    </div>
+    <div class="panel" role="tabpanel" id="t-hair" aria-labelledby="b-hair">
+      <div class="row"><div><b>Женская стрижка</b><span>консультация, мытьё, укладка</span></div><em>2 200 ₽</em><button class="pick" data-s="Женская стрижка">Выбрать</button></div>
+      <div class="row"><div><b>Мужская стрижка</b><span>машинка и ножницы</span></div><em>1 400 ₽</em><button class="pick" data-s="Мужская стрижка">Выбрать</button></div>
+      <div class="row"><div><b>Окрашивание в один тон</b><span>средняя длина</span></div><em>от 4 500 ₽</em><button class="pick" data-s="Окрашивание в один тон">Выбрать</button></div>
+      <div class="row"><div><b>Сложное окрашивание</b><span>air touch, балаяж, шатуш</span></div><em>от 8 000 ₽</em><button class="pick" data-s="Сложное окрашивание">Выбрать</button></div>
+      <div class="row"><div><b>Укладка</b><span>на любую длину</span></div><em>1 500 ₽</em><button class="pick" data-s="Укладка">Выбрать</button></div>
+    </div>
+    <div class="panel" role="tabpanel" id="t-nails" aria-labelledby="b-nails" hidden>
+      <div class="row"><div><b>Маникюр с покрытием</b><span>гель-лак, выравнивание</span></div><em>1 900 ₽</em><button class="pick" data-s="Маникюр с покрытием">Выбрать</button></div>
+      <div class="row"><div><b>Маникюр без покрытия</b><span>комбинированный</span></div><em>1 000 ₽</em><button class="pick" data-s="Маникюр без покрытия">Выбрать</button></div>
+      <div class="row"><div><b>Педикюр с покрытием</b><span>аппаратный</span></div><em>2 500 ₽</em><button class="pick" data-s="Педикюр с покрытием">Выбрать</button></div>
+      <div class="row"><div><b>Наращивание</b><span>любая длина и форма</span></div><em>от 3 200 ₽</em><button class="pick" data-s="Наращивание ногтей">Выбрать</button></div>
+    </div>
+    <div class="panel" role="tabpanel" id="t-brows" aria-labelledby="b-brows" hidden>
+      <div class="row"><div><b>Архитектура бровей</b><span>коррекция и окрашивание</span></div><em>1 300 ₽</em><button class="pick" data-s="Архитектура бровей">Выбрать</button></div>
+      <div class="row"><div><b>Ламинирование бровей</b><span>с уходом</span></div><em>1 900 ₽</em><button class="pick" data-s="Ламинирование бровей">Выбрать</button></div>
+      <div class="row"><div><b>Ламинирование ресниц</b><span>с ботоксом</span></div><em>2 200 ₽</em><button class="pick" data-s="Ламинирование ресниц">Выбрать</button></div>
+    </div>
+    <div class="panel" role="tabpanel" id="t-care" aria-labelledby="b-care" hidden>
+      <div class="row"><div><b>Уходовая чистка лица</b><span>комбинированная</span></div><em>3 500 ₽</em><button class="pick" data-s="Чистка лица">Выбрать</button></div>
+      <div class="row"><div><b>Массаж лица</b><span>45 минут</span></div><em>2 400 ₽</em><button class="pick" data-s="Массаж лица">Выбрать</button></div>
+      <div class="row"><div><b>Уход для волос</b><span>восстановление после окрашивания</span></div><em>2 800 ₽</em><button class="pick" data-s="Уход для волос">Выбрать</button></div>
+    </div>
+    <p class="fine">Цены вымышлены и приведены для примера.</p>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="visit">
+  <div class="wrap">
+    <div class="sec-head"><h2>Как проходит <i>визит</i></h2></div>
+    <ol class="visit">
+      <li><span>01</span><b>Запись за минуту</b><p>Выбираете услугу на сайте, администратор подтверждает время.</p></li>
+      <li><span>02</span><b>Напоминание</b><p>За день до визита приходит сообщение с адресом и временем.</p></li>
+      <li><span>03</span><b>Без ожидания</b><p>Мастер свободен к вашему приходу. Чай или кофе — пока снимаете пальто.</p></li>
+      <li><span>04</span><b>Стерильно</b><p>Инструменты проходят полный цикл обработки, крафт-пакет вскрывается при вас.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="book">
+  <div class="wrap book">
+    <div><h2>Запись <i>онлайн</i></h2><p>Оставьте имя и телефон — администратор перезвонит и подберёт время.</p>
+      <div class="contacts" id="contacts"><p><b>Адрес</b>ул. Примерная, 1 (вымышленный)</p><p><b>Часы</b>ежедневно 10:00–21:00</p><p><b>Телефон</b>+7 000 000-00-00 (не настоящий)</p></div>
+    </div>
+    <form class="form" id="f" novalidate>
+      <label><span>Услуга</span><input name="svc" placeholder="Выберите в прайсе или впишите"></label>
+      <label><span>Имя</span><input name="name" autocomplete="off"></label>
+      <label><span>Телефон</span><input name="tel" inputmode="tel" autocomplete="off" placeholder="+7"></label>
+      <button class="btn" type="submit">Записаться</button>
+      <p class="note" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap foot-in"><span class="brand">Ольха<small>салон красоты · демо</small></span><span>Демо-пример сайта. Сделано студией <a href="../">Yav AI</a>.</span></div></footer>
+
+<script>
+(function(){var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+function sel(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});}
+tabs.forEach(function(b,i){b.addEventListener('click',function(){sel(b)});b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){var n=tabs[(i+k+tabs.length)%tabs.length];sel(n);n.focus();}});});
+var f=document.getElementById('f');
+document.querySelectorAll('.pick').forEach(function(p){p.addEventListener('click',function(){f.svc.value=p.dataset.s;document.getElementById('book').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(function(){f.name.focus({preventScroll:true})},500);});});
+f.addEventListener('submit',function(e){e.preventDefault();f.querySelector('.note').textContent='Это демо-пример: заявка никуда не отправляется. На настоящем сайте она придёт администратору в Telegram или на почту.';});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Yav AI">
+  <title>Yav AI</title>
+  <style>
+    .sm { display: none; }
+    @media (max-width: 24px) {
+      .lg { display: none; }
+      .sm { display: inline; }
+    }
+  </style>
+  <g class="lg">
+    <rect width="32" height="32" fill="#07090D"/>
+      <rect x="4.766" y="4.766" width="22.468" height="22.468" rx="6.128" ry="6.128"
+            stroke="#EDF1F7" stroke-width="1.532" fill="none"/>
+      <path d="M6 1490H311L675 830H691L1055 1490H1360L817 556V0H548V556Z" transform="matrix(0.007862 0 0 -0.007862 10.630409 19.584681)" fill="#EDF1F7"/>
+      <rect x="9.872" y="20.596" width="12.255" height="1.532" rx="0.2" fill="#3F74E6"/>
+  </g>
+
+  <g class="sm">
+    <rect width="32" height="32" fill="#07090D"/>
+      <path d="M6 1490H311L675 830H691L1055 1490H1360L817 556V0H548V556Z" transform="matrix(0.013826 0 0 -0.013826 6.557181 25.200000)" fill="#EDF1F7"/>
+      <rect x="9.250" y="26.200" width="13.500" height="2.200" fill="#3F74E6"/>
+  </g>
+
+</svg>
