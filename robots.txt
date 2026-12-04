@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /design-nika/
+Disallow: /screens/
+Disallow: /src-notes/
+
+Sitemap: https://yavai.ru/sitemap.xml
