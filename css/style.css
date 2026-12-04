@@ -1,4 +1,4 @@
-/* Yav AI — вёрстка v2. Цвета/шрифты только из theme.css */
+/* Yav' AI — вёрстка v2. Цвета/шрифты только из theme.css */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--font-sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}

@@ -66,7 +66,7 @@
     var data={name:f.elements.name.value.trim(),contact:f.elements.contact.value.trim(),need:need,msg:f.elements.msg.value.trim(),page:location.href};
     function viaMail(){
       var body='Имя: '+data.name+'\nКонтакт: '+data.contact+'\nНужно: '+(need.join(', ')||'не выбрано')+'\n\n'+data.msg;
-      location.href='mailto:'+f.dataset.mailto+'?subject='+encodeURIComponent('Заявка с сайта Yav AI')+'&body='+encodeURIComponent(body);
+      location.href='mailto:'+f.dataset.mailto+'?subject='+encodeURIComponent("Заявка с сайта Yav' AI")+'&body='+encodeURIComponent(body);
       note.textContent='Открываем почтовое приложение с готовым письмом — останется нажать «Отправить».';
     }
     var ep=(f.dataset.endpoint||'').trim();
