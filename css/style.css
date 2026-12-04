@@ -231,6 +231,12 @@ a{color:inherit}
 .foot{padding:56px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px}
 .foot p{margin:0;font-size:14px;color:var(--muted)}.foot .end{margin-left:auto}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+.foot-links a{color:var(--accent-text);text-decoration:none}
+.foot-links a:hover{color:var(--fg)}
+.contacts{margin:18px 0 0;font-size:16px;color:var(--body);max-width:36em}
+.contacts a{color:var(--accent-text);text-decoration:none}
+.contacts a:hover{color:var(--fg)}
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
