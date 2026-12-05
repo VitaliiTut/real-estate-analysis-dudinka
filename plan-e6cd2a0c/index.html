@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="referrer" content="no-referrer" />
+<meta name="theme-color" content="#0d1424" />
+<title>Наш путь</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23E8875A%22/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./a/index-BomNWBfO.js"></script>
+  <link rel="stylesheet" crossorigin href="./a/index-C3I_yE-c.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<section id="login" class="screen">
+  <div class="login-card glass">
+    <div class="eyebrow">Yav' AI · команда</div>
+    <h1>Наш путь</h1>
+    <p class="sub">От зимнего тюменского двора до Индустриального парка. Мы идём по нему вместе — с датами, ответственными и ясными критериями.</p>
+    <label class="field"><span>Пароль</span><input id="pw" type="password" autocomplete="current-password" /></label>
+    <label class="remember"><input id="remember" type="checkbox" checked /> Запомнить на этом устройстве</label>
+    <button id="enter" class="btn primary">Войти</button>
+    <div id="loginMsg" class="msg"></div>
+  </div>
+</section>
+
+<header id="hud" class="glass hidden">
+  <div class="hud-title">
+    <h1>Наш путь</h1>
+    <p id="subtitle"></p>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="k">Сегодня</span><span class="v" id="sToday"></span></div>
+    <div class="stat clickable" id="sNextWrap"><span class="k">Ближайший дедлайн</span><span class="v" id="sNext"></span><span class="d" id="sNextT"></span></div>
+    <div class="stat"><span class="k">Пройдено</span><span class="v" id="sProg"></span><span class="bar"><i id="sProgBar"></i></span></div>
+    <div class="stat"><span class="k">График</span><span class="v" id="sLag"></span></div>
+  </div>
+</header>
+
+<nav id="dock" class="hidden">
+  <button class="chip ghost" id="btnOverview">Обзор</button>
+  <div id="chips"></div>
+  <button class="chip ghost" id="btnList">Список</button>
+</nav>
+
+<aside id="panel" class="glass hidden">
+  <button class="close" id="panelClose" aria-label="Закрыть">×</button>
+  <div id="panelBody"></div>
+</aside>
+
+<section id="list" class="hidden">
+  <div class="list-inner glass">
+    <div class="list-head">
+      <h2>Все вехи и задачи</h2>
+      <div class="list-actions">
+        <button class="btn" id="btnExport">Скачать data.json</button>
+        <button class="btn" id="listClose">Закрыть</button>
+      </div>
+    </div>
+    <div id="listBody"></div>
+  </div>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+</body>
+</html>

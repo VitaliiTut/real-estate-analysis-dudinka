@@ -4,5 +4,6 @@ Allow: /
 Disallow: /design-nika/
 Disallow: /screens/
 Disallow: /src-notes/
+Disallow: /plan-e6cd2a0c/
 
 Sitemap: https://yavai.ru/sitemap.xml
