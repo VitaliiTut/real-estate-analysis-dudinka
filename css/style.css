@@ -117,6 +117,7 @@ a{color:inherit}
 .svc li::before{content:"";position:absolute;left:0;top:19px;width:8px;height:1px;background:var(--accent-text)}
 .svc .svc-price{margin-top:auto;font-size:14px;color:var(--muted)}
 .svc-price b{color:var(--fg);font-weight:500}
+.svc-price a{color:var(--accent-text);text-decoration:none}.svc-price a:hover{color:var(--fg)}
 .svc-cta{justify-content:center;background:var(--bg-2)}.svc-cta .btn{margin-top:26px;align-self:flex-start}
 
 /* approach */
