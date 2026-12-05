@@ -1,3 +1,8 @@
+/* пометка: это пример продукта, не кейс клиента */
+.example-bar{margin:0;padding:12px clamp(20px,4vw,56px);border-bottom:1px solid var(--line);background:var(--bg-2);font-size:14px;line-height:1.5;color:var(--body);text-align:center}
+.example-bar a{color:var(--accent-text);text-decoration:none}
+.example-bar a:hover{color:var(--fg)}
+
 /* Страница «Бот для службы мастеров» — дополнение к css/style.css */
 .hero-bot .hero-in{
   grid-template-columns:1fr;

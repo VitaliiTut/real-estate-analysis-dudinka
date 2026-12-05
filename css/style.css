@@ -143,7 +143,9 @@ a{color:inherit}
 .case-sub{margin:8px 0 0;color:var(--body)}
 .case-points{list-style:none;padding:0;margin:24px 0 0;font-size:15.5px;color:var(--body)}
 .case-points li{padding:10px 0;border-top:1px solid var(--line)}
-.demo-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.demo-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:20px}
+a.dcard{text-decoration:none;color:inherit;transition:border-color .25s}a.dcard:hover{border-color:var(--line-2)}
+a.dcard .dcard-copy{padding:20px 22px 24px}
 .dcard{margin:0;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
 .dcard-img{position:relative}
 .dcard img{aspect-ratio:4/3;object-fit:cover;width:100%}
