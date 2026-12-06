@@ -228,7 +228,10 @@ a.dcard .dcard-copy{padding:20px 22px 24px}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted)}
 .consent input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:none}
 .form .btn{justify-self:start}
+.form .btn:disabled{opacity:.55;cursor:wait}
 .f-note{margin:0;font-size:14px;color:var(--body);min-height:1.4em}
+.f-note a{color:var(--accent-text);text-decoration:none}
+.f-note a:hover{color:var(--fg)}
 
 /* footer */
 .foot{padding:56px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}

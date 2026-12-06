@@ -280,10 +280,9 @@
         · <a href="https://vk.com/XXXX" rel="me noopener noreferrer">ВКонтакте</a>
       --></p>
     </div>
-    <!-- TODO отправка: заявки пойдут в рабочий Telegram-бот студии (бота ещё нет).
-         Когда будет: поставить URL релея в data-endpoint (см. README, раздел «Заявки»). Токен бота в браузер НЕ класть.
-         Пока data-endpoint пуст, форма открывает письмо (mailto) — заглушка. -->
-    <form class="form rv" id="brief-form" novalidate data-mailto="hello@yavai.ru" data-endpoint="">
+    <!-- Заявки уходят через FormSubmit AJAX на hello@yavai.ru, без секретов в коде.
+         Если сервис недоступен, форма открывает письмо (mailto) как запасной путь. -->
+    <form class="form rv" id="brief-form" novalidate data-mailto="hello@yavai.ru" data-endpoint="https://formsubmit.co/ajax/hello@yavai.ru">
       <fieldset class="chips"><legend>Что нужно</legend>
         <label><input type="checkbox" name="need" value="Сайт для салона"><span>Сайт для салона</span></label>
         <label><input type="checkbox" name="need" value="Сайт"><span>Сайт</span></label>
@@ -297,6 +296,7 @@
         <label class="f"><span>Как с вами связаться</span><input name="contact" required maxlength="120" placeholder="Телефон, Telegram или почта"></label>
       </div>
       <label class="f"><span>Коротко о задаче</span><textarea name="msg" rows="4" maxlength="2000" placeholder="Например: салон в Тюмени, хотим сайт с ценами и онлайн-записью"></textarea></label>
+      <label class="f"><span>Откуда о нас узнали / кто порекомендовал</span><input name="source" maxlength="200" placeholder="Необязательно"></label>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="consent"><input type="checkbox" name="ok" required><span>Согласен на обработку данных по <a href="privacy/">политике конфиденциальности</a></span></label>
       <button class="btn btn-main btn-l" type="submit">Отправить заявку <span aria-hidden="true">→</span></button>
@@ -322,6 +322,6 @@
   </div>
 </footer>
 
-<script src="js/app.js" defer></script>
+<script src="js/app.js?v=20261206" defer></script>
 </body>
 </html>

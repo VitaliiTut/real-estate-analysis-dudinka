@@ -52,28 +52,50 @@
   d.querySelectorAll('[data-topic]').forEach(function(a){a.addEventListener('click',function(){var v=a.getAttribute('data-topic');var c=d.querySelector('.chips input[value="'+v+'"]');if(c)c.checked=true;});});
 
   // ---- форма заявки ----
-  // Режим 1 (сейчас): mailto-заглушка.
-  // Режим 2 (когда будет рабочий Telegram-бот студии): задать data-endpoint="https://…" — адрес релея,
-  //   который принимает JSON {name,contact,need,msg,page} и сам шлёт сообщение в бота. Токен бота в браузере не хранить!
+  // FormSubmit AJAX на hello@yavai.ru, секретов в коде нет.
+  // Если сервис недоступен — запасной путь mailto.
   var f=d.getElementById('brief-form');
   if(f){f.addEventListener('submit',function(e){e.preventDefault();
-    var note=f.querySelector('.f-note'),ok=true;
+    var note=f.querySelector('.f-note'),btn=f.querySelector('button[type=submit]'),ok=true;
     if(f.elements.website&&f.elements.website.value)return; // ловушка для ботов
     ['name','contact'].forEach(function(n){var i=f.elements[n];var bad=!i.value.trim();i.setAttribute('aria-invalid',bad);if(bad)ok=false;});
     if(!f.elements.ok.checked){note.textContent='Отметьте согласие на обработку данных.';return;}
     if(!ok){note.textContent='Заполните имя и контакт.';return;}
     var need=[].map.call(f.querySelectorAll('input[name=need]:checked'),function(x){return x.value});
-    var data={name:f.elements.name.value.trim(),contact:f.elements.contact.value.trim(),need:need,msg:f.elements.msg.value.trim(),page:location.href};
+    var source=(f.elements.source&&f.elements.source.value||'').trim();
+    var data={
+      name:f.elements.name.value.trim(),
+      contact:f.elements.contact.value.trim(),
+      need:need.join(', ')||'не выбрано',
+      msg:f.elements.msg.value.trim(),
+      source:source,
+      page:location.href,
+      _subject:'Заявка с сайта yavai.ru',
+      _template:'table',
+      _captcha:'false',
+      _honey:''
+    };
     function viaMail(){
-      var body='Имя: '+data.name+'\nКонтакт: '+data.contact+'\nНужно: '+(need.join(', ')||'не выбрано')+'\n\n'+data.msg;
-      location.href='mailto:'+f.dataset.mailto+'?subject='+encodeURIComponent("Заявка с сайта Yav' AI")+'&body='+encodeURIComponent(body);
-      note.textContent='Открываем почтовое приложение с готовым письмом — останется нажать «Отправить».';
+      var body='Имя: '+data.name+'\nКонтакт: '+data.contact+'\nНужно: '+data.need+'\nОткуда узнали: '+(source||'не указано')+'\n\n'+data.msg;
+      location.href='mailto:'+(f.dataset.mailto||'hello@yavai.ru')+'?subject='+encodeURIComponent('Заявка с сайта yavai.ru')+'&body='+encodeURIComponent(body);
+    }
+    function fail(){
+      note.innerHTML='Не получилось отправить автоматически. Напишите на <a href="mailto:hello@yavai.ru">hello@yavai.ru</a> — или воспользуйтесь почтовым приложением.';
+      viaMail();
     }
     var ep=(f.dataset.endpoint||'').trim();
-    if(!ep){viaMail();return;}
+    if(!ep){fail();return;}
+    if(btn)btn.disabled=true;
     note.textContent='Отправляем…';
-    fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-      .then(function(r){if(!r.ok)throw 0;f.reset();note.textContent='Заявка отправлена. Ответим лично.';})
-      .catch(viaMail);
+    fetch(ep,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};}).catch(function(){return {ok:r.ok,j:null};});})
+      .then(function(res){
+        var j=res.j||{};
+        if(!res.ok||j.success===false||j.success==='false')throw 0;
+        f.reset();
+        note.textContent='Спасибо, заявка ушла, ответим в течение дня';
+      })
+      .catch(fail)
+      .then(function(){if(btn)btn.disabled=false;});
   });}
 })();
