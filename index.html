@@ -30,6 +30,20 @@
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://yavai.ru/#organization","name":"Yav' AI","url":"https://yavai.ru/","email":"hello@yavai.ru","description":"Студия Yav' AI: сайты, Telegram- и MAX-боты, автоматизация и ИИ для бизнеса","sameAs":["https://kwork.ru/website-development/55622884/sdelayu-lending-gde-za-5-sekund-ponyatna-usluga-i-est-zayavka"]},{"@type":"ProfessionalService","@id":"https://yavai.ru/#service","name":"Yav' AI","url":"https://yavai.ru/","email":"hello@yavai.ru","areaServed":"RU","address":{"@type":"PostalAddress","addressLocality":"Тюмень","addressCountry":"RU"},"parentOrganization":{"@id":"https://yavai.ru/#organization"}}]}</script>
+<!--
+  Яндекс.Метрика — заготовка. Пока счётчик не создан, ничего не загружается.
+  Как включить: создать счётчик в metrika.yandex.ru, заменить XXXXXXXX на его номер,
+  убрать эти рамки комментария, добавить упоминание Метрики в privacy/.
+  <script>
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(XXXXXXXX, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/XXXXXXXX" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+-->
 </head>
 <body>
 
@@ -41,6 +55,7 @@
       <a href="#work">Работы</a>
       <a href="#beauty">Для салонов</a>
       <a href="#process">Как работаем</a>
+      <a href="#reviews">Отзывы</a>
       <a href="#prices">Цены</a>
     </nav>
     <div class="nav-right">
@@ -54,6 +69,7 @@
     <a href="#work">Работы</a>
     <a href="#beauty">Для салонов</a>
     <a href="#process">Как работаем</a>
+    <a href="#reviews">Отзывы</a>
     <a href="#prices">Цены</a>
     <a href="mailto:hello@yavai.ru">hello@yavai.ru</a>
     <a class="btn btn-primary" href="#brief">Обсудить задачу</a>
@@ -243,7 +259,7 @@
     </header>
 
     <div class="svc-grid">
-      <article class="svc rv">
+      <article class="svc spot rv">
         <div>
           <div class="svc-top"><span class="svc-n">01</span><span class="svc-tag">WEB</span></div>
           <h3>Сайты и лендинги</h3>
@@ -257,7 +273,7 @@
         <div class="svc-price">По задаче · <strong>для салона от 25 000 ₽</strong></div>
       </article>
 
-      <article class="svc rv">
+      <article class="svc spot rv">
         <div>
           <div class="svc-top"><span class="svc-n">02</span><span class="svc-tag">BOTS</span></div>
           <h3>Telegram- и MAX-боты</h3>
@@ -271,7 +287,7 @@
         <div class="svc-price">По задаче · образец для службы мастеров</div>
       </article>
 
-      <article class="svc rv">
+      <article class="svc spot rv">
         <div>
           <div class="svc-top"><span class="svc-n">03</span><span class="svc-tag">OPS</span></div>
           <h3>Автоматизация процессов</h3>
@@ -285,7 +301,7 @@
         <div class="svc-price">По задаче</div>
       </article>
 
-      <article class="svc rv">
+      <article class="svc spot rv">
         <div>
           <div class="svc-top"><span class="svc-n">04</span><span class="svc-tag">AI</span></div>
           <h3>ИИ-ассистенты</h3>
@@ -299,7 +315,7 @@
         <div class="svc-price">По задаче</div>
       </article>
 
-      <article class="svc rv">
+      <article class="svc spot rv">
         <div>
           <div class="svc-top"><span class="svc-n">05</span><span class="svc-tag">APPS</span></div>
           <h3>Приложения и интеграции</h3>
@@ -313,7 +329,7 @@
         <div class="svc-price">По задаче</div>
       </article>
 
-      <article class="svc svc-cta rv">
+      <article class="svc svc-cta spot rv">
         <div>
           <div class="svc-top"><span class="svc-n">00</span><span class="svc-tag">START</span></div>
           <h3>Не знаете, с чего начать?</h3>
@@ -339,7 +355,7 @@
     </header>
 
     <div class="work-grid">
-      <article class="wcard rv">
+      <article class="wcard spot rv">
         <div class="wcard-stage">
           <div class="mini-web">
             <div class="mini-web-bar">
@@ -364,12 +380,13 @@
             <span class="wcard-type">Лендинг · демо</span>
             <h3>Салон красоты «Ольха»</h3>
             <p>Четыре направления, прайс с прямой записью на услугу, адаптация под телефон.</p>
+            <a class="wcard-link" href="demo-salon/">Открыть демо <span aria-hidden="true">→</span></a>
           </div>
           <span class="wcard-badge">Демо</span>
         </div>
       </article>
 
-      <article class="wcard rv">
+      <article class="wcard spot rv">
         <div class="wcard-stage">
           <div class="mini-dark">
             <div class="mini-dark-head">
@@ -389,12 +406,13 @@
             <span class="wcard-type">Telegram-бот · образец продукта</span>
             <h3>Бот для службы мастеров</h3>
             <p>Фиксирует ориентир цены до выезда и предупреждает клиента, если мастер задерживается.</p>
+            <a class="wcard-link" href="bot-dlya-masterov/">Открыть демо <span aria-hidden="true">→</span></a>
           </div>
           <span class="wcard-badge">Образец</span>
         </div>
       </article>
 
-      <article class="wcard rv">
+      <article class="wcard spot rv">
         <div class="wcard-stage">
           <div class="mini-dark">
             <div class="mini-dark-head">
@@ -420,7 +438,7 @@
         </div>
       </article>
 
-      <article class="wcard rv">
+      <article class="wcard spot rv">
         <div class="wcard-stage">
           <div class="mini-dark">
             <div class="mini-dark-head">
@@ -492,6 +510,57 @@
       <li class="rv"><span class="st-n">04</span><h3>Запуск</h3><p>Публикуем на вашем домене, хостинге и аккаунтах аналитики.</p></li>
       <li class="rv"><span class="st-n">05</span><h3>Передача</h3><p>Отдаём исходники, короткую видеоинструкцию и 2 недели бесплатных правок.</p></li>
     </ol>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <div>
+        <p class="kicker">Отзывы</p>
+        <h2 class="h2">Только проверенные <span class="muted">отзывы клиентов</span></h2>
+      </div>
+      <p class="sec-lead">Каждый отзыв сначала читает студия и подтверждает, что он от реального заказчика. Только после этого он появляется на сайте.</p>
+    </header>
+
+    <div class="rev-grid">
+      <div class="rev-list rv" id="rev-list" aria-live="polite">
+        <div class="rev-empty" id="rev-empty">
+          <span class="rev-empty-mark" aria-hidden="true"></span>
+          <h3>Здесь публикуются проверенные отзывы клиентов Yav' AI</h3>
+          <p>Мы не выдумываем отзывы и не берём чужие. Первые появятся после сданных проектов — станьте первым, кто оценит нашу работу.</p>
+          <ol class="rev-steps" aria-label="Как публикуются отзывы">
+            <li><span>01</span><b>Отправка</b><i>Вы пишете отзыв через форму</i></li>
+            <li><span>02</span><b>Проверка</b><i>Студия подтверждает, что вы заказчик</i></li>
+            <li><span>03</span><b>Публикация</b><i>Одобренный отзыв появляется здесь</i></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="form-box rv" id="review-box">
+        <p class="kicker" style="margin-bottom:10px">Оставить отзыв</p>
+        <h3 class="form-title">Работали с нами?</h3>
+        <p class="form-lead">Отзыв проходит модерацию перед публикацией: мы проверим его и, при необходимости, свяжемся с вами.</p>
+        <form id="review-form" novalidate data-mailto="hello@yavai.ru" data-endpoint="https://formsubmit.co/ajax/hello@yavai.ru">
+          <label class="f"><span>Имя или компания</span><input name="name" autocomplete="name" required maxlength="80" placeholder="Как подписать отзыв"></label>
+          <fieldset class="chips rating">
+            <legend>Оценка</legend>
+            <label><input type="radio" name="rating" value="5" checked><span>5</span></label>
+            <label><input type="radio" name="rating" value="4"><span>4</span></label>
+            <label><input type="radio" name="rating" value="3"><span>3</span></label>
+            <label><input type="radio" name="rating" value="2"><span>2</span></label>
+            <label><input type="radio" name="rating" value="1"><span>1</span></label>
+          </fieldset>
+          <label class="f"><span>Отзыв</span><textarea name="text" rows="4" required maxlength="1200" placeholder="Что заказывали и что получилось"></textarea></label>
+          <label class="f"><span>Как с вами связаться (не публикуется)</span><input name="contact" maxlength="120" placeholder="Telegram, телефон или почта — для проверки"></label>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="consent"><input type="checkbox" name="ok" required><span>Согласен на публикацию отзыва на сайте и обработку данных по <a href="privacy/">политике конфиденциальности</a></span></label>
+          <button class="btn btn-primary btn-lg" type="submit" style="width:100%">Отправить отзыв на проверку</button>
+          <p class="f-note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
   </div>
 </section>
 

@@ -79,6 +79,115 @@
     });
   });
 
+  // Motion extras (mouse devices, motion allowed)
+  var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // Pause the always-running hero animations when the hero is off-screen
+  var heroEl=d.querySelector('.hero');
+  if(heroEl && !reduce && 'IntersectionObserver' in window){
+    var offTargets=[d.querySelector('.showcase-wrap'), d.querySelector('.hero-grid-bg')];
+    new IntersectionObserver(function(es){
+      var off=!es[0].isIntersecting;
+      offTargets.forEach(function(t){ if(t) t.classList.toggle('beam-off', off); });
+    }).observe(heroEl);
+  }
+  if(fine && !reduce){
+    // Spotlight on service / work cards
+    var raf=0;
+    d.addEventListener('pointermove',function(e){
+      var c=e.target.closest && e.target.closest('.spot');
+      if(!c) return;
+      if(raf) return;
+      raf=requestAnimationFrame(function(){
+        raf=0;
+        var r=c.getBoundingClientRect();
+        c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+        c.style.setProperty('--my',(e.clientY-r.top)+'px');
+      });
+    },{passive:true});
+    // Cold glow drifts slightly after the cursor inside the hero
+    if(heroEl){
+      var gRaf=0;
+      heroEl.addEventListener('pointermove',function(e){
+        if(gRaf) return;
+        gRaf=requestAnimationFrame(function(){
+          gRaf=0;
+          var r=heroEl.getBoundingClientRect();
+          var nx=(e.clientX-r.left)/r.width-0.5, ny=(e.clientY-r.top)/r.height-0.5;
+          heroEl.style.setProperty('--gx',(nx*46).toFixed(1)+'px');
+          heroEl.style.setProperty('--gy',(ny*30).toFixed(1)+'px');
+        });
+      },{passive:true});
+    }
+  }
+
+  // Reviews: only entries with approved === true are shown
+  var revList=d.getElementById('rev-list'), revEmpty=d.getElementById('rev-empty');
+  if(revList && window.fetch){
+    fetch('reviews.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():[]; }).then(function(arr){
+      if(!Array.isArray(arr)) return;
+      var ok=arr.filter(function(x){ return x && x.approved===true && typeof x.text==='string' && x.text.trim() && typeof x.name==='string' && x.name.trim(); });
+      if(!ok.length) return;
+      if(revEmpty) revEmpty.hidden=true;
+      ok.forEach(function(x){
+        var card=d.createElement('article'); card.className='rev-card';
+        var n=Math.max(1,Math.min(5,parseInt(x.rating,10)||5));
+        var st=d.createElement('div'); st.className='rev-stars'; st.setAttribute('aria-label','Оценка '+n+' из 5');
+        st.appendChild(d.createTextNode('★'.repeat(n)));
+        if(n<5){ var dim=d.createElement('i'); dim.textContent='★'.repeat(5-n); st.appendChild(dim); }
+        var tx=d.createElement('p'); tx.className='rev-text'; tx.textContent=x.text.trim();
+        var who=d.createElement('div'); who.className='rev-who';
+        var b=d.createElement('b'); b.textContent=x.name.trim(); who.appendChild(b);
+        if(typeof x.project==='string' && x.project.trim()) who.appendChild(d.createTextNode(' · '+x.project.trim()));
+        card.appendChild(st); card.appendChild(tx); card.appendChild(who);
+        revList.appendChild(card);
+      });
+    }).catch(function(){});
+  }
+
+  // Review form -> FormSubmit on hello@yavai.ru (moderated before publishing)
+  var rf=d.getElementById('review-form');
+  if(rf){
+    rf.addEventListener('submit',function(e){
+      e.preventDefault();
+      var note=rf.querySelector('.f-note'), btn=rf.querySelector('button[type=submit]');
+      if(rf.elements.website && rf.elements.website.value) return;
+      var name=rf.elements.name.value.trim(), text=rf.elements.text.value.trim();
+      if(!name||!text){ note.textContent='Заполните имя и текст отзыва.'; return; }
+      if(!rf.elements.ok.checked){ note.textContent='Отметьте согласие на публикацию и обработку данных.'; return; }
+      var data={
+        name:name,
+        rating:(rf.querySelector('input[name=rating]:checked')||{}).value||'5',
+        text:text,
+        contact:rf.elements.contact.value.trim()||'не указан',
+        page:location.href,
+        _subject:'Отзыв с сайта yavai.ru — на проверку',
+        _template:'table',
+        _captcha:'false',
+        _honey:''
+      };
+      function viaMail(){
+        var body='Имя: '+data.name+'\nОценка: '+data.rating+'/5\nКонтакт: '+data.contact+'\n\n'+data.text;
+        location.href='mailto:'+(rf.dataset.mailto||'hello@yavai.ru')+'?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(body);
+      }
+      function fail(){
+        note.innerHTML='Не получилось отправить автоматически. Напишите на <a href="mailto:hello@yavai.ru">hello@yavai.ru</a>.';
+        viaMail();
+      }
+      if(btn) btn.disabled=true;
+      note.textContent='Отправляем…';
+      fetch(rf.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){ return r.json().then(function(j){return {ok:r.ok,j:j};}).catch(function(){return {ok:r.ok,j:null};}); })
+        .then(function(res){
+          var j=res.j||{};
+          if(!res.ok||j.success===false||j.success==='false') throw 0;
+          rf.reset();
+          note.textContent='Спасибо! Отзыв отправлен на проверку и появится на сайте после модерации.';
+        })
+        .catch(fail)
+        .then(function(){ if(btn) btn.disabled=false; });
+    });
+  }
+
   // Working application form -> FormSubmit AJAX on hello@yavai.ru with mailto fallback
   var f=d.getElementById('brief-form');
   if(!f) return;
