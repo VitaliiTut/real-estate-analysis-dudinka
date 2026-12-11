@@ -1016,6 +1016,8 @@ button, input, textarea { font: inherit; color: inherit; }
   color: var(--text-3);
   border-bottom: 1px solid var(--border);
   padding-bottom: 7px;
+  flex-wrap: wrap;
+  gap: 2px 14px;
 }
 
 .mini-dark-line {
