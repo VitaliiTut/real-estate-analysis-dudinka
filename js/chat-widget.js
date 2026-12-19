@@ -10,15 +10,18 @@
     token: 'yavchat_session_token',
     open: 'yavchat_open',
     lastId: 'yavchat_last_id',
-    messages: 'yavchat_messages'
+    messages: 'yavchat_messages',
+    started: 'yavchat_started'
   };
   var LABELS = {
     bot: 'Помощник Yav\u0027 AI',
-    operator: 'Ами · Yav\u0027 AI',
+    operator: 'Алина · Yav\u0027 AI',
     visitor: 'Вы'
   };
   var MAX_CACHE = 150;
   var MAX_TEXT = 2000;
+  var RETRY_BASE = 5000;
+  var RETRY_MAX = 60000;
 
   var sessionId = storageGet(KEYS.session) || '';
   var token = storageGet(KEYS.token) || '';
@@ -29,8 +32,12 @@
   var unread = 0;
   var pollGen = 0;
   var retryTimer = null;
-  var creating = false;
+  var retryAttempt = 0;
+  var createPromise = null;
   var sending = false;
+  var recovering = false;
+  var started = storageGet(KEYS.started) === '1';
+  var hasVisitor = false;
   var noticeEl = null;
   var renderingCache = false;
 
@@ -56,6 +63,11 @@
   }
   function apiUrl(path) {
     return apiBase + path;
+  }
+  function setStarted() {
+    if (started) return;
+    started = true;
+    storageSet(KEYS.started, '1');
   }
 
   function buildUi() {
@@ -127,7 +139,7 @@
     }
   }
 
-  function setOpen(open, focus) {
+  function setOpen(open, focus, skipCreate) {
     isOpen = !!open;
     storageSet(KEYS.open, isOpen ? '1' : '0');
     panel.hidden = !isOpen;
@@ -135,9 +147,11 @@
     root.classList.toggle('yavchat-widget--open', isOpen);
     toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     if (isOpen) {
+      setStarted();
       unread = 0;
       updateBadge();
       scrollToBottom();
+      if (!skipCreate && (!sessionId || !token)) createSession();
       if (focus) {
         setTimeout(function () { try { input.focus(); } catch (e) {} }, 0);
       }
@@ -184,6 +198,11 @@
       }
     }
 
+    if (from === 'visitor') {
+      hasVisitor = true;
+      setStarted();
+    }
+
     disableButtons();
 
     var node = el('div', 'yavchat-msg yavchat-msg--' + from);
@@ -216,7 +235,8 @@
       storageSet(KEYS.lastId, String(lastId));
     }
 
-    if (!renderingCache && !isOpen && (from === 'bot' || from === 'operator')) {
+    if (!renderingCache && !isOpen && started &&
+        (from === 'operator' || (from === 'bot' && hasVisitor))) {
       unread += 1;
       updateBadge();
     }
@@ -249,21 +269,38 @@
     }
   }
 
-  function showUnavailable() {
-    if (noticeEl && noticeEl.parentNode) return;
+  function showNotice(text, withEmail) {
     if (!list) return;
+    if (noticeEl && noticeEl.parentNode) noticeEl.parentNode.removeChild(noticeEl);
     noticeEl = el('div', 'yavchat-notice');
-    noticeEl.appendChild(document.createTextNode('Чат временно недоступен, напишите на '));
-    var link = el('a', null, 'hello@yavai.ru');
-    link.href = 'mailto:hello@yavai.ru';
-    noticeEl.appendChild(link);
+    noticeEl.appendChild(document.createTextNode(text));
+    if (withEmail) {
+      var link = el('a', null, 'hello@yavai.ru');
+      link.href = 'mailto:hello@yavai.ru';
+      noticeEl.appendChild(link);
+    }
     list.appendChild(noticeEl);
     if (isOpen) scrollToBottom();
+  }
+
+  function showUnavailable() {
+    showNotice('Чат временно недоступен, напишите на ', true);
+  }
+
+  function showRateLimit() {
+    showNotice('Слишком много обращений, попробуйте через минуту или напишите на ', true);
   }
 
   function hideUnavailable() {
     if (noticeEl && noticeEl.parentNode) noticeEl.parentNode.removeChild(noticeEl);
     noticeEl = null;
+  }
+
+  function appendDivider(text) {
+    if (!list) return;
+    var node = el('div', 'yavchat-notice yavchat-divider', text);
+    list.appendChild(node);
+    if (isOpen) scrollToBottom();
   }
 
   function flashNotice(text) {
@@ -297,8 +334,7 @@
           });
           if (gen !== pollGen) return;
           if (res.status === 401 || res.status === 404) {
-            pollGen += 1;
-            resetSessionAndCreate();
+            handleSessionInvalid();
             return;
           }
           if (!res.ok) throw new Error('poll ' + res.status);
@@ -317,55 +353,80 @@
     })();
   }
 
-  async function createSession() {
-    if (creating) return;
-    if (retryTimer) {
-      clearTimeout(retryTimer);
-      retryTimer = null;
-    }
-    creating = true;
-    try {
-      var res = await fetch(apiUrl('/api/session'), { method: 'POST' });
-      if (!res.ok) throw new Error('session ' + res.status);
-      var data = await res.json();
-      if (!data || typeof data.session !== 'string' || typeof data.token !== 'string') {
-        throw new Error('bad session response');
+  function createSession() {
+    if (sessionId && token) return Promise.resolve(true);
+    if (createPromise) return createPromise;
+    if (retryTimer) return Promise.resolve(false);
+
+    createPromise = (async function () {
+      try {
+        var res = await fetch(apiUrl('/api/session'), { method: 'POST' });
+        if (res.status === 429) {
+          var rate = new Error('rate limit');
+          rate.rateLimit = true;
+          throw rate;
+        }
+        if (!res.ok) throw new Error('session ' + res.status);
+        var data = await res.json();
+        if (!data || typeof data.session !== 'string' || typeof data.token !== 'string') {
+          throw new Error('bad session response');
+        }
+        sessionId = data.session;
+        token = data.token;
+        storageSet(KEYS.session, sessionId);
+        storageSet(KEYS.token, token);
+        lastId = 0;
+        storageSet(KEYS.lastId, '0');
+        messages = [];
+        seen = {};
+        hasVisitor = false;
+        saveCache();
+        hideUnavailable();
+        retryAttempt = 0;
+        recovering = false;
+        createPromise = null;
+        startPolling();
+        return true;
+      } catch (e) {
+        createPromise = null;
+        if (e && e.rateLimit) {
+          showRateLimit();
+          retryTimer = setTimeout(function () {
+            retryTimer = null;
+            createSession();
+          }, RETRY_MAX);
+        } else {
+          showUnavailable();
+          var delay = Math.min(RETRY_BASE * Math.pow(2, retryAttempt), RETRY_MAX);
+          retryAttempt += 1;
+          retryTimer = setTimeout(function () {
+            retryTimer = null;
+            createSession();
+          }, delay);
+        }
+        return false;
       }
-      sessionId = data.session;
-      token = data.token;
-      storageSet(KEYS.session, sessionId);
-      storageSet(KEYS.token, token);
-      lastId = 0;
-      storageSet(KEYS.lastId, '0');
-      messages = [];
-      seen = {};
-      saveCache();
-      clearMessages();
-      hideUnavailable();
-      creating = false;
-      startPolling();
-    } catch (e) {
-      creating = false;
-      showUnavailable();
-      retryTimer = setTimeout(function () {
-        retryTimer = null;
-        createSession();
-      }, 5000);
-    }
+    })();
+
+    return createPromise;
   }
 
-  function resetSessionAndCreate() {
+  function handleSessionInvalid() {
+    if (recovering) return;
+    recovering = true;
+    pollGen += 1;
     sessionId = '';
     token = '';
     lastId = 0;
     messages = [];
     seen = {};
+    hasVisitor = false;
     storageRemove(KEYS.session);
     storageRemove(KEYS.token);
     storageRemove(KEYS.lastId);
     storageRemove(KEYS.messages);
-    clearMessages();
-    showUnavailable();
+    hideUnavailable();
+    appendDivider('Предыдущий разговор завершён, начинаем новый.');
     createSession();
   }
 
@@ -408,8 +469,7 @@
 
   function handleSendError(err) {
     if (err && err.sessionInvalid) {
-      pollGen += 1;
-      resetSessionAndCreate();
+      handleSessionInvalid();
       return;
     }
     if (err && err.rateLimit) {
@@ -427,7 +487,13 @@
     if (text.length > MAX_TEXT) text = text.slice(0, MAX_TEXT);
     sending = true;
     sendBtn.disabled = true;
+    setStarted();
     try {
+      if (!sessionId || !token) {
+        var ok = await createSession();
+        if (!ok) return;
+      }
+      hasVisitor = true;
       await postSend({ text: text });
       input.value = '';
       hideUnavailable();
@@ -447,7 +513,16 @@
     sending = true;
     if (btn) btn.disabled = true;
     sendBtn.disabled = true;
+    setStarted();
     try {
+      if (!sessionId || !token) {
+        var ok = await createSession();
+        if (!ok) {
+          if (btn) btn.disabled = false;
+          return;
+        }
+      }
+      hasVisitor = true;
       await postSend({ button: buttonId });
       hideUnavailable();
     } catch (err) {
@@ -468,6 +543,7 @@
       cache.forEach(function (m) {
         var n = typeof m.id === 'number' ? m.id : parseInt(m.id, 10);
         if (!isNaN(n) && n > maxCached) maxCached = n;
+        if (m.from === 'visitor') hasVisitor = true;
       });
       if (maxCached > lastId) lastId = maxCached;
       renderingCache = true;
@@ -480,12 +556,13 @@
       storageSet(KEYS.lastId, '0');
     }
 
-    setOpen(isOpen, false);
+    if (hasVisitor) setStarted();
+
+    setOpen(isOpen, false, true);
 
     if (sessionId && token) {
+      setStarted();
       startPolling();
-    } else {
-      createSession();
     }
   }
 
