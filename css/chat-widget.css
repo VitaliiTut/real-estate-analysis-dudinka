@@ -1,0 +1,406 @@
+.yavchat-widget,
+.yavchat-widget *,
+.yavchat-widget *::before,
+.yavchat-widget *::after {
+  box-sizing: border-box;
+}
+
+.yavchat-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: "Onest", "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #e8edf5;
+  text-align: left;
+  pointer-events: none;
+}
+
+.yavchat-widget [hidden],
+.yavchat-panel[hidden],
+.yavchat-toggle[hidden],
+.yavchat-badge[hidden] {
+  display: none !important;
+}
+
+.yavchat-toggle {
+  pointer-events: auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 22px;
+  border: 1px solid rgba(59, 130, 246, 0.65);
+  border-radius: 999px;
+  background: #3b82f6;
+  color: #ffffff;
+  font: 500 15px/1 "Onest", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(59, 130, 246, 0.14);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.yavchat-toggle:hover {
+  background: #2563eb;
+}
+
+.yavchat-toggle:active {
+  transform: translateY(1px);
+}
+
+.yavchat-toggle:focus-visible,
+.yavchat-close:focus-visible,
+.yavchat-send:focus-visible,
+.yavchat-btn:focus-visible,
+.yavchat-input:focus-visible,
+.yavchat-privacy:focus-visible {
+  outline: 2px solid #93b4fb;
+  outline-offset: 2px;
+}
+
+.yavchat-toggle-text {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.yavchat-badge {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 2px solid #0e1116;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #ffffff;
+  font: 600 11.5px/1 "Onest", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.yavchat-panel {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  width: 370px;
+  max-width: calc(100vw - 32px);
+  height: min(600px, calc(100vh - 110px));
+  height: min(600px, calc(100dvh - 110px));
+  min-height: 320px;
+  overflow: hidden;
+  border: 1px solid rgba(160, 185, 225, 0.18);
+  border-radius: 16px;
+  background: #11151c;
+  color: #e8edf5;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+}
+
+.yavchat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(160, 185, 225, 0.14);
+  background: #0e1116;
+}
+
+.yavchat-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f2f5fa;
+  font: 600 16px/1.2 "Inter Tight", "Onest", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.yavchat-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(160, 185, 225, 0.16);
+  border-radius: 9px;
+  background: transparent;
+  color: #a5afbd;
+  font: 400 21px/1 system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.yavchat-close:hover {
+  background: rgba(160, 185, 225, 0.1);
+  border-color: rgba(160, 185, 225, 0.3);
+  color: #ffffff;
+}
+
+.yavchat-messages {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(160, 185, 225, 0.28) transparent;
+  background: #11151c;
+}
+
+.yavchat-messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.yavchat-messages::-webkit-scrollbar-thumb {
+  background: rgba(160, 185, 225, 0.26);
+  border-radius: 8px;
+}
+
+.yavchat-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 86%;
+  padding: 10px 13px;
+  border: 1px solid rgba(160, 185, 225, 0.12);
+  border-radius: 14px;
+  background: #1a202b;
+  color: #e8edf5;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.yavchat-msg--bot,
+.yavchat-msg--operator {
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+}
+
+.yavchat-msg--operator {
+  border-color: rgba(59, 130, 246, 0.42);
+  background: #172236;
+}
+
+.yavchat-msg--visitor {
+  align-self: flex-end;
+  border-color: rgba(59, 130, 246, 0.75);
+  border-bottom-right-radius: 5px;
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+.yavchat-author {
+  color: #8592a5;
+  font: 500 11.5px/1.2 "Onest", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.yavchat-msg--bot .yavchat-author,
+.yavchat-msg--operator .yavchat-author {
+  color: #8fb0f5;
+}
+
+.yavchat-msg--visitor .yavchat-author {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.yavchat-text {
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.yavchat-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.yavchat-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 13px;
+  border: 1px solid rgba(59, 130, 246, 0.6);
+  border-radius: 9px;
+  background: rgba(59, 130, 246, 0.14);
+  color: #cfe0ff;
+  font: 500 13.5px/1.25 "Onest", system-ui, sans-serif;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.yavchat-btn:hover:not(:disabled) {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.yavchat-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.yavchat-form {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-top: 1px solid rgba(160, 185, 225, 0.14);
+  background: #0e1116;
+}
+
+.yavchat-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 42px;
+  padding: 0 13px;
+  border: 1px solid rgba(160, 185, 225, 0.22);
+  border-radius: 10px;
+  background: #11151c;
+  color: #e8edf5;
+  font: 400 14.5px/1.3 "Onest", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.yavchat-input::placeholder {
+  color: #6c7787;
+}
+
+.yavchat-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+.yavchat-send {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid #3b82f6;
+  border-radius: 10px;
+  background: #3b82f6;
+  color: #ffffff;
+  font: 500 14px/1 "Onest", system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.yavchat-send:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.yavchat-send:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.yavchat-footer {
+  flex: none;
+  padding: 8px 14px 10px;
+  border-top: 1px solid rgba(160, 185, 225, 0.1);
+  background: #0e1116;
+  text-align: center;
+}
+
+.yavchat-privacy {
+  color: #8592a5;
+  font-size: 12px;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.yavchat-privacy:hover {
+  color: #86a9f7;
+  text-decoration: underline;
+}
+
+.yavchat-notice {
+  align-self: center;
+  max-width: 100%;
+  padding: 9px 12px;
+  border: 1px solid rgba(160, 185, 225, 0.16);
+  border-radius: 10px;
+  background: #0e1116;
+  color: #a5afbd;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.yavchat-notice a {
+  color: #86a9f7;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .yavchat-widget {
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .yavchat-panel {
+    width: 100%;
+    max-width: none;
+    height: calc(100vh - 16px);
+    height: calc(100dvh - 16px);
+    max-height: none;
+    min-height: 0;
+    border-radius: 14px;
+  }
+
+  .yavchat-toggle {
+    margin-left: auto;
+    min-height: 48px;
+    padding: 0 20px;
+  }
+
+  .yavchat-messages {
+    padding: 14px 12px;
+  }
+
+  .yavchat-msg {
+    max-width: 92%;
+  }
+
+  .yavchat-form {
+    padding: 10px 12px;
+  }
+
+  .yavchat-input {
+    font-size: 16px;
+  }
+
+  .yavchat-send {
+    padding: 0 13px;
+  }
+}
