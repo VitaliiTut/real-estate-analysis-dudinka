@@ -46,6 +46,36 @@
   <noscript><div><img src="https://mc.yandex.ru/watch/XXXXXXXX" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 -->
 <style>.svc-more{display:inline-block;margin-top:10px;font-family:var(--font-mono);font-size:12.5px;color:var(--ice);border-bottom:1px solid rgba(125,211,252,.35)}.svc-more:hover{color:#fff}</style>
+<style>
+/* ===== READY PROJECTS / V2 LINE (20.12.2026) ===== */
+.ready{margin:0 0 44px}
+.ready-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:0 0 20px;padding-top:4px}
+.ready-head h3{font-family:var(--font-display);font-size:24px;font-weight:600;color:#fff;letter-spacing:-0.02em;margin:6px 0 0}
+.ready-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pcard{position:relative;background:var(--surface-1);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:border-color .24s var(--ease),box-shadow .24s var(--ease),transform .24s var(--ease)}
+.pcard:hover{border-color:var(--border-glow);box-shadow:0 18px 46px rgba(0,0,0,.65);transform:translateY(-2px)}
+.pcard-media{position:relative;aspect-ratio:16/9;background:#040609;border-bottom:1px solid var(--border);overflow:hidden}
+.pcard-media-contain{background:#F7F2EA}.pcard-media-contain img{object-fit:contain!important}
+  .pcard-media img,.pcard-media svg{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.pcard-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pbadge{align-self:flex-start;font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;border-radius:999px;padding:4px 10px;border:1px solid var(--border-strong);color:var(--text-2);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pbadge-live{color:#6EE7B7;border-color:rgba(16,185,129,.38);background:var(--ok-soft)}
+.pbadge-live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#10B981;margin-right:7px;vertical-align:1px}
+.pbadge-v2{color:#B9B2FF;border-color:rgba(91,75,255,.45);background:rgba(91,75,255,.12)}
+.pcard h4{font-family:var(--font-display);font-size:18px;line-height:1.3;font-weight:600;color:#fff;margin:0;overflow-wrap:anywhere}
+.pcard p{font-size:13.5px;line-height:1.55;color:var(--text-2);margin:0}
+.pcard-foot{margin-top:auto;padding-top:6px}
+.pcard-link{display:inline-block;font-family:var(--font-mono);font-size:12.5px;color:var(--ice);border-bottom:1px solid rgba(125,211,252,.35);transition:color .18s ease,border-color .18s ease}
+.pcard-link::after{content:"";position:absolute;inset:0;z-index:2}
+.pcard:hover .pcard-link{color:#fff;border-bottom-color:var(--ice)}
+.pcard-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.pcard-status{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;color:var(--text-2)}
+.pcard-status::before{content:"";width:6px;height:6px;border-radius:50%;background:#5B4BFF;flex:none}
+.demos-head{display:flex;align-items:center;gap:14px;margin:0 0 18px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.demos-head::after{content:"";flex:1;height:1px;background:var(--border)}
+@media (max-width:1040px){.ready-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.ready-grid{grid-template-columns:minmax(0,1fr)}.ready{margin-bottom:32px}.ready-head h3{font-size:21px}.pcard-body{padding:16px 16px 18px}}
+</style>
 </head>
 <body>
 
@@ -355,6 +385,82 @@
       </div>
       <p class="sec-lead">Без чужих логотипов и придуманных кейсов. Показываем живые интерфейсные макеты и продукты, собранные нашей студией.</p>
     </header>
+
+    <div class="ready" id="portfolio">
+      <div class="ready-head rv">
+        <div>
+          <p class="kicker">Портфолио</p>
+          <h3>Готовые проекты и продукты линейки V2</h3>
+        </div>
+      </div>
+      <div class="ready-grid">
+        <article class="pcard spot rv">
+          <div class="pcard-media">
+            <img src="assets/portfolio/evgenianails-preview.webp" width="960" height="560" loading="lazy" decoding="async" alt="Первый экран сайта evgenianails.ru">
+          </div>
+          <div class="pcard-body">
+            <span class="pbadge pbadge-live">Готовый проект · живой сайт</span>
+            <h4>Evgenia Nails — сайт и два приложения для кабинета маникюра</h4>
+            <p>Сайт с онлайн-записью, прайсом на 8 услуг и галереей из 16 живых работ плюс два отдельных Android-приложения — для клиентов и для мастера. Всё работает на собственном сервере без конструкторов и ежемесячной подписки.</p>
+            <div class="pcard-foot"><a class="pcard-link" href="https://evgenianails.ru/" target="_blank" rel="noopener">Открыть сайт →</a></div>
+          </div>
+        </article>
+
+        <article class="pcard spot rv">
+          <div class="pcard-media">
+            <svg viewBox="0 0 960 540" role="img" aria-label="V2-Мастер — фирменное превью линейки V2" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="v2m-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1416"/><stop offset="1" stop-color="#05070A"/></linearGradient>
+                <linearGradient id="v2m-cal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A8A93"/><stop offset="1" stop-color="#1F6F78"/></linearGradient>
+                <pattern id="v2m-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1F6F78" stroke-opacity=".14" stroke-width="1"/></pattern>
+              </defs>
+              <rect width="960" height="540" fill="url(#v2m-bg)"/>
+              <rect width="960" height="540" fill="url(#v2m-grid)"/>
+              <circle cx="790" cy="120" r="230" fill="#5B4BFF" fill-opacity=".10"/>
+              <circle cx="150" cy="470" r="200" fill="#1F6F78" fill-opacity=".16"/>
+              <g transform="translate(96 150)">
+                <rect x="0" y="18" width="240" height="222" rx="34" fill="url(#v2m-cal)"/>
+                <rect x="26" y="78" width="188" height="136" rx="16" fill="#F4F7F7"/>
+                <rect x="52" y="0" width="22" height="54" rx="11" fill="#8FD3D8"/>
+                <rect x="166" y="0" width="22" height="54" rx="11" fill="#8FD3D8"/>
+                <path d="M70 146 L104 180 L172 110" fill="none" stroke="#1F6F78" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g font-family="'Golos Text','Inter',sans-serif">
+                <text x="404" y="214" font-size="34" fill="#8FD3D8" letter-spacing="4">ЛИНЕЙКА V2</text>
+                <text x="400" y="306" font-size="92" font-weight="700" fill="#FFFFFF" letter-spacing="-2">V2-Мастер</text>
+                <text x="404" y="366" font-size="25" fill="#B9B2FF">Онлайн-запись для частных мастеров</text>
+              </g>
+              <g font-family="'JetBrains Mono','IBM Plex Mono',monospace" font-size="22">
+                <rect x="404" y="404" width="196" height="46" rx="23" fill="#1F6F78" fill-opacity=".35" stroke="#2A8A93" stroke-opacity=".7"/>
+                <text x="428" y="434" fill="#D7F1F2">V2-Мастер</text>
+                <rect x="614" y="404" width="236" height="46" rx="23" fill="#5B4BFF" fill-opacity=".22" stroke="#7A6CFF" stroke-opacity=".7"/>
+                <text x="638" y="434" fill="#D9D5FF">V2-Мастер Про</text>
+              </g>
+            </svg>
+          </div>
+          <div class="pcard-body">
+            <span class="pbadge pbadge-v2">Продукт линейки V2 · v0.1.0</span>
+            <h4>V2-Мастер — сервис онлайн-записи для частных мастеров</h4>
+            <p>Универсальный сервис записи для мастеров и небольших кабинетов: единый сервер с отдельным кабинетом для каждого мастера и два Android-приложения — «V2-Мастер» для клиентов (запись по коду кабинета и помощница 24/7) и «V2-Мастер Про» для управления окнами и заявками.</p>
+            <div class="pcard-foot"><span class="pcard-status">Готов к публикации в магазинах</span></div>
+          </div>
+        </article>
+
+        <article class="pcard spot rv">
+          <div class="pcard-media pcard-media-contain">
+            <img src="assets/portfolio/v2-schetchiki-preview.webp" width="960" height="469" loading="lazy" decoding="async" alt="Баннер приложения V2-Счётчики">
+          </div>
+          <div class="pcard-body">
+            <span class="pbadge pbadge-v2">Продукт линейки V2 · v0.6.1</span>
+            <h4>V2-Счётчики — учёт показаний для квартиры, дома и дачи</h4>
+            <p>Лёгкое приложение для квартиры, дома и дачи: пошаговый ввод показаний с расчётом расхода и суммы по тарифу, графики за 6 и 12 месяцев, напоминания о сроках и готовый текст для УК. Данные хранятся на телефоне.</p>
+            <div class="pcard-foot"><span class="pcard-status">Готов к публикации в Google Play и RuStore</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <p class="demos-head">Демо и образцы интерфейсов</p>
 
     <div class="work-grid">
       <article class="wcard spot rv">
