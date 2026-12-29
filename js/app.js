@@ -93,7 +93,7 @@
         var j=res.j||{};
         if(!res.ok||j.success===false||j.success==='false')throw 0;
         f.reset();
-        note.textContent='Спасибо, заявка ушла, ответим в течение дня';
+        note.textContent='Спасибо, заявка получена. Ответим в течение 2 часов, без выходных: уточним задачу и пришлём предложение.';
       })
       .catch(fail)
       .then(function(){if(btn)btn.disabled=false;});
