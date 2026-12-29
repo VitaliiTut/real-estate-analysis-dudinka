@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аудит смет и договоров</title>
+<meta name="description" content="Проверка смет, договоров и тендерной документации для строительных подрядчиков. Первый разбор одного пакета документов — бесплатно.">
+<link rel="canonical" href="https://yavai.ru/audit/">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style>
+  :root {
+    --navy: #0F2742;
+    --text: #20344A;
+    --muted: #405166;
+    --orange: #E8590C;
+    --orange-ink: #B63806;
+    --line: #0F2742;
+    --mono: "IBM Plex Mono", "JetBrains Mono", monospace;
+    --sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { color-scheme: light; background: #fff; scroll-behavior: smooth; }
+  body {
+    margin: 0; background: #fff; color: var(--text);
+    font-family: var(--sans); font-size: 16px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
+    counter-reset: section;
+  }
+  .wrap { width: min(1248px, calc(100% - 96px)); margin: 0 auto; position: relative; }
+  a:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
+  ::selection { background: #FFD8BF; color: var(--navy); }
+
+  header.top { background: #fff; color: var(--navy); border-top: 5px solid var(--navy); border-bottom: 1px solid var(--line); }
+  .top-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; line-height: 1.25; letter-spacing: -.035em; margin: 0; font-weight: 800; color: var(--navy); }
+  .brand::before { content: ""; display: block; width: 13px; height: 13px; background: var(--orange); flex: none; }
+  .brand-sub { margin: 3px 0 0 25px; color: var(--muted); font-family: var(--mono); font-size: 12px; line-height: 1.45; }
+  .top-mail {
+    color: var(--navy); text-decoration: none; font-family: var(--mono); font-size: 14px;
+    font-weight: 500; white-space: nowrap; padding: 10px 0 4px;
+    border-bottom: 1px solid var(--navy);
+  }
+  .top-mail:hover { color: var(--orange-ink); border-color: var(--orange); }
+
+  .hero {
+    position: relative; background-color: #fff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M24 0V120M48 0V120M72 0V120M96 0V120M0 24H120M0 48H120M0 72H120M0 96H120' fill='none' stroke='%230F2742' stroke-opacity='.045'/%3E%3Cpath d='M.5 0V120M0 .5H120' fill='none' stroke='%230F2742' stroke-opacity='.09'/%3E%3C/svg%3E");
+    padding: 76px 0 80px; border-bottom: 1px solid var(--line);
+  }
+  .hero-inner { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 64px; align-items: center; }
+  h1, h2, h3 { font-family: var(--sans); color: var(--navy); }
+  h1 {
+    font-weight: 800; font-size: 60px; line-height: 1.04; letter-spacing: -.052em;
+    margin: 0 0 28px; text-wrap: balance;
+  }
+  .hero-copy::before { content: ""; display: block; width: 54px; height: 5px; background: var(--orange); margin-bottom: 28px; }
+  .lead { font-size: 18px; line-height: 1.65; max-width: 610px; margin: 0 0 28px; color: var(--text); }
+  .scope { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 32px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); list-style: none; }
+  .scope li { display: flex; align-items: center; gap: 8px; color: var(--navy); font-size: 13px; font-weight: 600; line-height: 1.45; }
+  .scope li::before { content: ""; width: 5px; height: 5px; background: var(--orange); flex: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 54px;
+    background: var(--orange); color: #fff; text-decoration: none; padding: 14px 24px;
+    font-size: 15px; font-weight: 800; line-height: 1.25;
+    border: 1px solid var(--orange); border-radius: 2px; text-align: center;
+    transition: background-color .15s, border-color .15s;
+  }
+  .btn { background: #C44208; border-color: #C44208; color: #fff; }
+  .btn:hover { background: #A93606; border-color: #A93606; }
+  .btn-ghost { background: #fff; color: var(--navy); border-color: var(--navy); }
+  .btn-ghost:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+  .doc-wrap { position: relative; padding: 0 12px 12px 0; }
+  .doc-wrap::before { content: ""; position: absolute; inset: 12px 0 0 12px; background: #fff; border: 1px solid var(--navy); border-radius: 2px; }
+  .doc {
+    position: relative; background: #fff; color: var(--navy);
+    border: 1px solid var(--navy); border-top: 4px solid var(--navy);
+    border-radius: 2px; box-shadow: 0 12px 30px rgba(15,39,66,.10), 0 2px 5px rgba(15,39,66,.05);
+  }
+  .doc-head { padding: 17px 28px; border-bottom: 1px solid var(--navy); font-family: var(--mono); font-size: 12.5px; line-height: 1.5; font-weight: 500; letter-spacing: -.025em; }
+  .doc-body { padding: 30px 28px 0; }
+  .doc-kicker { margin: 0 0 12px; font-family: var(--mono); font-size: 12px; color: var(--orange-ink); line-height: 1.4; }
+  .doc-title { margin: 0 0 22px; font-size: 25px; font-weight: 800; line-height: 1.22; letter-spacing: -.035em; color: var(--navy); }
+  .doc-quote { margin: 0 0 28px; padding-left: 16px; border-left: 2px solid var(--orange); font-size: 16px; line-height: 1.85; color: var(--text); }
+  mark { background: #FFD5B8; color: var(--navy); font-weight: 800; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; border-bottom: 2px solid var(--orange); }
+  .doc-risk { border-top: 1px solid var(--navy); padding: 22px 0 24px; }
+  .doc-risk-label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; color: var(--navy); }
+  .doc-amount { display: block; font-family: var(--mono); font-size: 37px; line-height: 1.25; font-weight: 600; letter-spacing: -.055em; color: var(--orange-ink); white-space: nowrap; }
+  .doc-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--navy); padding: 14px 0 16px; font-family: var(--mono); font-size: 13px; }
+  .doc-foot a { color: var(--navy); text-decoration: none; border: 1px solid var(--navy); padding: 4px 10px; border-radius: 2px; font-weight: 500; }
+  .doc-foot a:hover { background: var(--navy); color: #fff; }
+
+  section { padding: 76px 0; background: #fff; border-bottom: 1px solid var(--navy); counter-increment: section; }
+  h2 {
+    font-size: 42px; line-height: 1.12; letter-spacing: -.045em;
+    margin: 0 0 16px; font-weight: 800; text-wrap: balance;
+    display: flex; align-items: baseline; gap: 20px;
+  }
+  h2::before {
+    content: counter(section, decimal-leading-zero);
+    font-family: var(--mono); font-size: 18px; line-height: 1;
+    font-weight: 500; letter-spacing: -.04em; color: var(--orange-ink);
+    flex: none; position: relative; top: -3px;
+  }
+  .sec-note { margin: 0 0 40px 51px; color: var(--muted); max-width: 850px; font-size: 17px; }
+
+  .grid { display: grid; border-bottom: 1px solid var(--navy); counter-reset: check; }
+  .card { display: grid; grid-template-columns: 51px minmax(0, .8fr) minmax(0, 1.4fr); gap: 0 28px; padding: 27px 0; border-top: 1px solid var(--navy); counter-increment: check; }
+  .card::before { content: counter(check, decimal-leading-zero); font-family: var(--mono); color: var(--orange-ink); font-size: 14px; padding-top: 5px; line-height: 1.5; margin-left: 0; }
+  .card { grid-template-columns: 51px minmax(0, 330px) minmax(0, 1fr); column-gap: 0; }
+  .card h3 { margin: 0; padding-right: 28px; font-size: 23px; line-height: 1.3; letter-spacing: -.03em; font-weight: 800; }
+  .card p { margin: 0; padding-left: 28px; border-left: 1px solid var(--navy); max-width: none; }
+
+  .north {
+    margin-top: 48px; background: #F4F6F8;
+    border-left: 7px solid var(--navy);
+    padding: 38px 40px 38px 36px;
+    display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: 52px; align-items: start;
+  }
+  .north h3 { margin: 0; font-size: 30px; line-height: 1.16; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
+  .north-kicker { display: block; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; line-height: 1.5; margin-bottom: 14px; color: var(--orange-ink); }
+  .north p { margin: 0; color: var(--text); font-size: 16.5px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--navy); border-bottom: 1px solid var(--navy); }
+  .steps li { padding: 30px 30px 32px; }
+  .steps li:first-child { padding-left: 0; }
+  .steps li:last-child { padding-right: 0; }
+  .steps li + li { border-left: 1px solid var(--navy); }
+  .steps .n { display: block; font-family: var(--mono); color: var(--orange-ink); font-size: 32px; font-weight: 500; line-height: 1; letter-spacing: -.05em; margin-bottom: 28px; }
+  .steps h3 { margin: 0 0 12px; font-size: 24px; line-height: 1.25; letter-spacing: -.035em; font-weight: 800; }
+  .steps p { margin: 0; }
+
+  .example-head { display: flex; justify-content: space-between; gap: 12px 20px; align-items: center; flex-wrap: wrap; }
+  .tag { font-family: var(--mono); font-size: 12.5px; font-weight: 400; color: var(--navy); margin-bottom: 16px; padding-left: 12px; border-left: 3px solid var(--orange); }
+  .ledger { border-top: 2px solid var(--navy); border-bottom: 1px solid var(--navy); }
+  .ledger-head, .finding {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr) 218px 224px;
+  }
+  .ledger-head { background: var(--navy); color: #fff; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; line-height: 1.4; }
+  .ledger-head > span { padding: 14px 20px; }
+  .ledger-head > span:first-child { padding-left: 12px; }
+  .ledger-head > span:last-child { text-align: right; }
+  .ledger-head > span + span { border-left: 1px solid #6d7e90; }
+  .finding { border-top: 1px solid var(--navy); scroll-margin-top: 20px; }
+  .finding > * { min-width: 0; padding: 28px 20px; margin: 0; }
+  .finding > * + * { border-left: 1px solid var(--navy); }
+  .finding > .finding-n { padding-left: 12px; font-family: var(--mono); font-size: 16px; line-height: 1.45; font-weight: 500; color: var(--orange-ink); }
+  .finding h3 { margin: 0 0 14px; font-size: 21px; line-height: 1.3; letter-spacing: -.03em; font-weight: 800; text-wrap: pretty; }
+  .finding p { margin: 0; }
+  .finding-main p { font-size: 15px; line-height: 1.65; }
+  .finding-main p + p { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(15,39,66,.25); }
+  .finding .finding-source { font-size: 13.5px; line-height: 1.65; color: var(--text); overflow-wrap: normal; }
+  .finding > .finding-sum { text-align: right; }
+  .sum-value { display: block; font-family: var(--mono); color: var(--orange-ink); font-size: 21px; line-height: 1.35; font-weight: 600; letter-spacing: -.055em; white-space: nowrap; }
+  .sum-about { display: block; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .lbl { font-weight: 800; color: var(--navy); }
+  .money { font-family: var(--mono); color: var(--orange-ink); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .94em; letter-spacing: -.045em; }
+  .ref { font-family: var(--mono); font-weight: 500; white-space: nowrap; color: var(--navy); font-size: .95em; letter-spacing: -.035em; }
+
+  .terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--navy); border-bottom: 1px solid var(--navy); }
+  .term { padding: 32px 40px 34px 0; }
+  .term + .term { padding: 32px 0 34px 40px; border-left: 1px solid var(--navy); }
+  .term h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; font-size: 29px; line-height: 1.2; letter-spacing: -.04em; font-weight: 800; }
+  .term:first-child h3::before { content: ""; width: 11px; height: 11px; background: var(--orange); flex: none; }
+  .term p { margin: 0 0 12px; }
+  .term p:last-child { margin-bottom: 0; }
+  .term ul { margin: 14px 0 0; padding: 0; list-style: none; }
+  .term li { position: relative; margin: 0 0 12px; padding-left: 24px; }
+  .term li::before { content: ""; position: absolute; left: 0; top: .65em; width: 10px; height: 2px; background: var(--orange); }
+  .term li:last-child { margin-bottom: 0; }
+  .price-line { margin: 24px 0 0; font-size: 18px; font-weight: 700; color: var(--navy); }
+
+  .contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; align-items: start; }
+  .contact h2 { grid-column: 1 / -1; margin-bottom: 28px; }
+  .contact p { margin: 0; }
+  .contact .who { grid-column: 1; grid-row: 2; margin-left: 51px; font-size: 20px; line-height: 1.45; font-weight: 700; color: var(--navy); }
+  .contact .wrap > p:nth-of-type(2) { grid-column: 2; grid-row: 2 / 4; align-self: center; justify-self: end; }
+  .contact a { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 14px 28px; background: #C44208; color: #fff; border: 1px solid #C44208; border-radius: 2px; text-decoration: none; font-family: var(--mono); font-size: 20px; font-weight: 500; }
+  .contact a:hover { background: #A93606; border-color: #A93606; }
+  .contact .wrap > p:nth-of-type(3) { grid-column: 1; grid-row: 3; margin: 12px 0 0 51px; }
+  footer { padding: 24px 0 28px; color: var(--muted); font-family: var(--mono); font-size: 12px; background: #fff; }
+
+  @media (max-width: 1100px) {
+    .wrap { width: calc(100% - 56px); }
+    .hero-inner { gap: 32px; }
+    h1 { font-size: 48px; }
+    .doc-amount { font-size: 30px; }
+    .doc-body { padding: 24px 20px 0; }
+    .doc-head { padding: 15px 20px; }
+    .ledger-head, .finding { grid-template-columns: 46px minmax(0, 1fr) 170px 184px; }
+    .ledger-head > span, .finding > * { padding-left: 12px; padding-right: 12px; }
+    .sum-value { font-size: 17px; }
+    .card { grid-template-columns: 51px minmax(0, 240px) minmax(0, 1fr); }
+  }
+
+  @media (max-width: 850px) {
+    .hero { padding: 44px 0 48px; }
+    .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    h1 { font-size: 48px; }
+    .lead { max-width: none; }
+    .doc-wrap { max-width: 620px; width: 100%; }
+    .doc-amount { font-size: 36px; }
+    .north { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .ledger-head { display: none; }
+    .finding {
+      grid-template-columns: 44px minmax(0, 1fr);
+    }
+    .finding > * { padding: 0; border: 0; }
+    .finding { padding: 24px 0; }
+    .finding > .finding-n { grid-column: 1; grid-row: 1; }
+    .finding > .finding-main { grid-column: 2; display: contents; }
+    .finding-main h3 { grid-column: 2; grid-row: 1; margin: 0 0 14px; }
+    .finding-main p { grid-column: 1 / -1; }
+    .finding > .finding-source { grid-column: 1 / -1; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(15,39,66,.25); }
+    .finding > .finding-sum { grid-column: 1 / -1; text-align: left; margin-top: 12px; display: flex; align-items: baseline; gap: 8px; }
+    .sum-value { font-size: 25px; }
+    .sum-about { font-size: 14px; margin: 0; }
+    .contact .wrap { grid-template-columns: minmax(0, 1fr); }
+    .contact h2, .contact p { grid-column: 1; grid-row: auto !important; }
+    .contact .wrap > p:nth-of-type(2) { justify-self: start; order: 2; margin: 24px 0 0 51px; }
+    .contact .wrap > p:nth-of-type(3) { order: 1; }
+  }
+
+  @media (max-width: 600px) {
+    .wrap { width: calc(100% - 36px); }
+    header.top { border-top-width: 4px; }
+    .top-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 14px 0; }
+    .top-inner > div { display: contents; }
+    .brand { grid-column: 1 / -1; font-size: 19px; }
+    .brand-sub { grid-column: 1; grid-row: 2; font-size: 11px; align-self: center; }
+    .top-mail { grid-column: 2; grid-row: 2; font-size: 12px; padding: 0 0 1px; }
+    .hero { padding: 32px 0 40px; }
+    .hero-copy::before { width: 38px; height: 4px; margin-bottom: 20px; }
+    h1 { font-size: 37px; line-height: 1.08; letter-spacing: -.045em; margin-bottom: 20px; }
+    .lead { font-size: 16px; line-height: 1.6; margin-bottom: 22px; }
+    .scope { display: grid; gap: 7px; padding: 13px 0; margin-bottom: 22px; }
+    .actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .btn { width: 100%; font-size: 15px; }
+    .hero-inner { gap: 36px; }
+    .doc-wrap { padding: 0 7px 7px 0; }
+    .doc-wrap::before { inset: 7px 0 0 7px; }
+    .doc-head { padding: 14px 18px; font-size: 11.5px; }
+    .doc-body { padding: 22px 18px 0; }
+    .doc-title { font-size: 22px; margin-bottom: 18px; }
+    .doc-quote { font-size: 15px; line-height: 1.8; padding-left: 13px; margin-bottom: 22px; }
+    .doc-risk { padding: 18px 0; }
+    .doc-amount { font-size: 29px; }
+    .doc-foot { font-size: 12px; padding: 12px 0 14px; }
+
+    section { padding: 44px 0; }
+    h2 { font-size: 30px; gap: 12px; line-height: 1.15; }
+    h2::before { font-size: 14px; top: -2px; }
+    .sec-note { margin: 0 0 26px; font-size: 15.5px; }
+    .card { grid-template-columns: 34px minmax(0, 1fr); padding: 21px 0; }
+    .card::before { font-size: 13px; padding-top: 3px; }
+    .card h3 { font-size: 20px; padding: 0; margin-bottom: 8px; }
+    .card p { grid-column: 2; padding: 0; border: 0; font-size: 15px; }
+    .north { margin-top: 28px; padding: 24px 18px; border-left-width: 5px; gap: 16px; }
+    .north h3 { font-size: 25px; }
+    .north-kicker { font-size: 12px; margin-bottom: 10px; }
+    .north p { font-size: 15px; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .steps li, .steps li:first-child, .steps li:last-child { padding: 22px 0 22px 48px; position: relative; }
+    .steps li + li { border-left: 0; border-top: 1px solid var(--navy); }
+    .steps .n { position: absolute; left: 0; top: 24px; font-size: 16px; line-height: 1.4; margin: 0; }
+    .steps h3 { font-size: 21px; margin-bottom: 8px; }
+    .steps p { font-size: 15px; }
+    .example-head { display: block; }
+    .tag { display: table; line-height: 1.5; margin-bottom: 16px; font-size: 12px; }
+    .finding { grid-template-columns: 34px minmax(0, 1fr); padding: 24px 0; }
+    .finding h3 { font-size: 20px; }
+    .terms { grid-template-columns: minmax(0, 1fr); }
+    .term, .term + .term { padding: 24px 0; border: 0; }
+    .term + .term { border-top: 1px solid var(--navy); }
+    .term h3 { font-size: 25px; margin-bottom: 14px; }
+    .term p, .term li { font-size: 15px; }
+    .price-line { font-size: 16px; margin-top: 20px; }
+    .contact .who, .contact .wrap > p:nth-of-type(3), .contact .wrap > p:nth-of-type(2) { margin-left: 0; }
+    .contact h2 { margin-bottom: 20px; }
+    .contact .who { font-size: 18px; }
+    .contact .wrap > p:nth-of-type(3) { font-size: 15px; }
+    .contact .wrap > p:nth-of-type(2) { justify-self: stretch; }
+    .contact a { width: 100%; font-size: 17px; }
+    footer { padding: 20px 0 24px; line-height: 1.6; }
+  }
+  @media (max-width: 350px) {
+    h1 { font-size: 32px; }
+    .doc-amount { font-size: 24px; }
+    .brand-sub { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+
+  @media (min-width: 1101px) {
+    h1 { font-size: 53px; }
+    .hero-inner { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
+  }
+  @media (max-width: 850px) {
+    .finding > .finding-n { padding: 2px 0 0; }
+    .contact .wrap { display: block; }
+    .contact .wrap > p { margin: 0; }
+    .contact .wrap > .who { margin-bottom: 12px; }
+    .contact .wrap > p:nth-of-type(2) { margin-top: 22px; }
+  }
+  @media (max-width: 600px) {
+    header.top .top-inner { padding: 12px 0; }
+    .hero { padding: 24px 0 34px; }
+    .hero-copy::before { display: none; }
+    h1 { font-size: 33px; line-height: 1.09; margin-bottom: 16px; }
+    .lead { font-size: 15.5px; line-height: 1.55; margin-bottom: 18px; }
+    .scope { display: flex; flex-wrap: wrap; gap: 5px 15px; padding: 10px 0; margin-bottom: 16px; }
+    .scope li { font-size: 12px; }
+    .actions { gap: 8px; }
+    .btn { min-height: 48px; padding: 11px 18px; }
+    .hero-inner { gap: 28px; }
+    .finding { grid-template-columns: 36px minmax(0, 1fr); }
+  }
+
+  @media (max-width: 850px) {
+    .contact .wrap {
+      display: flex; flex-direction: column; align-items: stretch;
+    }
+    .contact .wrap > h2 { margin-bottom: 24px; }
+    .contact .wrap > .who { order: 1; margin: 0 0 12px; }
+    .contact .wrap > p:nth-of-type(3) { order: 2; margin: 0; }
+    .contact .wrap > p:nth-of-type(2) { order: 3; margin: 22px 0 0; }
+  }
+  @media (min-width: 1101px) {
+    h1 { font-size: 57px; }
+
+    .hero-inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; }
+  }
+  @media (max-width: 600px) {
+    .contact .wrap > p:nth-of-type(2) a { display: flex; width: 100%; }
+  }
+  @media (min-width: 1280px) {
+    h1 { font-size: 56px; }
+  }
+  @media (max-width: 600px) {
+    .contact .wrap > p:nth-of-type(2) { align-self: stretch; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div>
+      <p class="brand">Аудит смет и договоров</p>
+      <p class="brand-sub">Для строительных подрядчиков</p>
+    </div>
+    <a class="top-mail" href="mailto:hello@yavai.ru">hello@yavai.ru</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+      <h1>Проверка смет, договоров и тендерной документации до подачи заявки</h1>
+      <p class="lead">Сверяем сметы с проектной документацией, ведомостями объёмов и проектом контракта. В заключении указываем замечания, несоответствия и расхождения с суммами и ссылками на пункты документов.</p>
+      <ul class="scope">
+        <li>Вся Россия</li>
+        <li>Строительство и капитальный ремонт</li>
+        <li>Контракты от 20 до 300 млн ₽</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="mailto:hello@yavai.ru?subject=%D0%90%D1%83%D0%B4%D0%B8%D1%82%20%D1%81%D0%BC%D0%B5%D1%82%20%D0%B8%20%D0%B4%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B2">Направить пакет документов</a>
+        <a class="btn btn-ghost" href="#example">Пример разбора</a>
+      </div>
+      </div>
+      <div class="doc-wrap">
+        <aside class="doc" aria-label="Аудит смет и договоров · Заключение">
+          <div class="doc-head">Аудит смет и договоров · Заключение</div>
+          <div class="doc-body">
+            <p class="doc-title">Замечание 1. Обеспечение исполнения контракта</p>
+            <p class="doc-quote">В проекте контракта записано, что размер обеспечения исполнения контракта составляет <mark>30&nbsp;% (пять)</mark> от начальной (максимальной) цены контракта. Сумма в рублях в этом пункте не заполнена.</p>
+            <div class="doc-risk">
+              <span class="doc-risk-label">Финансовый риск</span>
+              <strong class="doc-amount">8&nbsp;728&nbsp;370,32&nbsp;₽</strong>
+            </div>
+            <div class="doc-foot">
+              <span>Проект контракта</span>
+              <a href="#finding-1">п.&nbsp;8.2</a>
+            </div>
+          </div>
+        </aside>
+        </div>
+    </div>
+  </div>
+
+  <section class="alt" id="check">
+    <div class="wrap">
+      <h2>Что проверяем</h2>
+      <p class="sec-note">Предмет проверки — документы открытой закупки: сметы, проект контракта, техническое задание и проектная документация.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Сметы и объёмы</h3>
+          <p>Соответствие объёмов локальных смет проектной документации и ведомостям объёмов работ. Позиции с нулевой ценой, замена материалов и расхождения в количестве.</p>
+        </article>
+        <article class="card">
+          <h3>Обоснование цены</h3>
+          <p>Индексы, НДС, понижающие коэффициенты и итоги сводных сметных расчётов. Отмечаем, если заголовок, итог и применённый расчёт не совпадают.</p>
+        </article>
+        <article class="card">
+          <h3>Проект контракта</h3>
+          <p>Аванс, порядок оплаты, сроки приёмки, обеспечение исполнения, непредвиденные затраты и условия, при которых часть цены нельзя считать гарантированной оплатой.</p>
+        </article>
+        <article class="card">
+          <h3>Техническое задание</h3>
+          <p>Требования к составу работ, материалам и приёмке. Фиксируем, где техническое задание расходится со сметой или проектом контракта.</p>
+        </article>
+      </div>
+      <div class="north">
+        <h3><span class="north-kicker">Отдельное направление</span> <span>Тазовский район и Гыданский полуостров</span></h3>
+        <p>Для объектов Тазовского района и Гыданского полуострова дополнительно сверяем сроки работ с окном навигации и завоза, а также стоимость водной доставки и перевалки. Если участок находится в 5-километровой полосе вдоль морского побережья, находящейся в пограничной зоне, учитываем необходимость отдельного разрешения на хозяйственную деятельность.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>Как проходит работа</h2>
+      <p class="sec-note">Документы можно направить ответным письмом. Соглашение о конфиденциальности подписываем по желанию заказчика.</p>
+      <ol class="steps">
+        <li>
+          <span class="n">01</span>
+          <h3>Вы направляете пакет</h3>
+          <p>Один пакет документов по действующей открытой закупке: сметы, проект контракта, техническое задание. Цены в документах можно закрыть.</p>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <h3>1–2 рабочих дня</h3>
+          <p>Проводим сверку смет, договора и тендерной документации и готовим заключение.</p>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <h3>Вы получаете заключение</h3>
+          <p>Перечень замечаний с финансовым риском в рублях и указанием документов и пунктов.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="alt" id="example">
+    <div class="wrap">
+      <div class="example-head">
+        <h2>Пример разбора</h2>
+        <span class="tag">Фрагмент, без указания закупки</span>
+      </div>
+      <p class="sec-note">Ниже — четыре расхождения из разборов открытых строительных закупок. Наименования закупок и сведения об участниках не приводятся.</p>
+
+      <div class="ledger">
+      <div class="ledger-head" aria-hidden="true"><span>№</span><span>Суть</span><span>Пункт</span><span>Сумма</span></div>
+      <article class="finding" id="finding-1">
+        <div class="finding-n">01</div>
+        <div class="finding-main">
+          <h3>Обеспечение исполнения контракта: в цифрах 30&nbsp;%, прописью «пять»</h3>
+          <p>В проекте контракта записано, что размер обеспечения исполнения контракта составляет <mark>30&nbsp;% (пять)</mark> от начальной (максимальной) цены контракта. Сумма в рублях в этом пункте не заполнена.</p>
+          <p><span class="lbl">Финансовый риск.</span> 30&nbsp;% от <span class="money">34&nbsp;913&nbsp;481,27&nbsp;₽</span> — это <span class="money">10&nbsp;474&nbsp;044,38&nbsp;₽</span>, 5&nbsp;% — <span class="money">1&nbsp;745&nbsp;674,06&nbsp;₽</span>. Разница — <span class="money">8&nbsp;728&nbsp;370,32&nbsp;₽</span> замороженных средств или стоимости банковской гарантии.</p>
+        </div>
+        <p class="finding-source"><span class="lbl">Источник.</span> Проект контракта, <span class="ref">п.&nbsp;8.2</span>.</p>
+        <div class="finding-sum"><span class="sum-value">8&nbsp;728&nbsp;370,32&nbsp;₽</span></div>
+      </article>
+      <article class="finding" id="finding-2">
+        <div class="finding-n">02</div>
+        <div class="finding-main">
+          <h3>Индексы инфляции рассчитаны, но в таблице обоснования цены везде указана 1</h3>
+          <p>В тексте обоснования начальной цены указаны индекс фактической инфляции 1,0658 и прогнозный индекс 1,0233. В таблице расчёта по всем строкам в обеих графах проставлена 1.</p>
+          <p><span class="lbl">Финансовый риск.</span> По индексам самого заказчика недоучёт составляет около <span class="money">2,00&nbsp;млн&nbsp;₽</span>. Цена контракта твёрдая.</p>
+        </div>
+        <p class="finding-source"><span class="lbl">Источник.</span> Обоснование начальной (максимальной) цены контракта; проект контракта, <span class="ref">п.&nbsp;3.2</span>.</p>
+        <div class="finding-sum"><span class="sum-about">около</span><span class="sum-value">2,00&nbsp;млн&nbsp;₽</span></div>
+      </article>
+      <article class="finding" id="finding-3">
+        <div class="finding-n">03</div>
+        <div class="finding-main">
+          <h3>Непредвиденные затраты 3&nbsp;% включены в цену, но оплачиваются по подтверждающим документам</h3>
+          <p>В обосновании цены и в смете контракта есть строка «Непредвиденные затраты 3&nbsp;%». Проект контракта предусматривает оплату этих средств подрядчику на основании подтверждающих документов.</p>
+          <p><span class="lbl">Финансовый риск.</span> С учётом НДС и понижающего коэффициента это около <span class="money">1&nbsp;361&nbsp;011&nbsp;₽</span> внутри начальной цены. Эту часть нельзя считать гарантированной оплатой, пока не определено, какие документы заказчик примет как подтверждение.</p>
+        </div>
+        <p class="finding-source"><span class="lbl">Источник.</span> Проект контракта, <span class="ref">п.&nbsp;2.13</span> и <span class="ref">п.&nbsp;2.14</span>.</p>
+        <div class="finding-sum"><span class="sum-about">около</span><span class="sum-value">1&nbsp;361&nbsp;011&nbsp;₽</span></div>
+      </article>
+      <article class="finding" id="finding-4">
+        <div class="finding-n">04</div>
+        <div class="finding-main">
+          <h3>Аванс не предусмотрен, материалы приобретает подрядчик</h3>
+          <p>Выплата аванса не предусмотрена. Работы выполняются из материалов подрядчика. Оплата производится в течение 7 рабочих дней после подписания заказчиком документа о приёмке.</p>
+          <p><span class="lbl">Финансовый риск.</span> Только одна позиция материалов — труба диаметром 530&nbsp;мм — стоит <span class="money">8&nbsp;488&nbsp;587,90&nbsp;₽</span> в ценах сметы. До первой оплаты подрядчик финансирует закупку самостоятельно.</p>
+        </div>
+        <p class="finding-source"><span class="lbl">Источник.</span> Проект контракта, <span class="ref">п.&nbsp;1.4</span>, <span class="ref">п.&nbsp;2.9</span>, <span class="ref">п.&nbsp;2.10</span>, <span class="ref">п.&nbsp;10.9</span>.</p>
+        <div class="finding-sum"><span class="sum-value">8&nbsp;488&nbsp;587,90&nbsp;₽</span></div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="terms">
+    <div class="wrap">
+      <h2>Условия</h2>
+      <p class="sec-note">Первый разбор выполняется по действующей открытой закупке. Закрытые закупки не рассматриваем.</p>
+      <div class="terms">
+        <article class="term">
+          <h3>Бесплатно</h3>
+          <p>Тестовый разбор одного пакета документов по действующей открытой закупке. По желанию — под соглашением о конфиденциальности.</p>
+          <p>В заключении — выявленные замечания с суммами и ссылками на документы и пункты.</p>
+        </article>
+        <article class="term paid">
+          <h3>Платно</h3>
+          <p>Полный разбор после тестового:</p>
+          <ul>
+            <li>полная построчная ведомость расхождений локальных смет, ведомостей объёмов и технического задания;</li>
+            <li>готовые тексты запросов заказчику по каждому выявленному несоответствию;</li>
+            <li>проверка условий оплаты и рисков привлечения субподрядчиков до подачи заявки.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="price-line">Стоимость — по объёму пакета, первый разбор бесплатно.</p>
+    </div>
+  </section>
+</main>
+
+<section class="contact" id="contacts">
+  <div class="wrap">
+    <h2>Контакты</h2>
+    <p class="who">Алина Витальевна Морозова, помощник руководителя проекта</p>
+    <p><a href="mailto:hello@yavai.ru">hello@yavai.ru</a></p>
+    <p>Направьте пакет документов ответным письмом. Разговор с руководителем проекта возможен по вашему желанию.</p>
+  </div>
+</section>
+<footer>
+  <div class="wrap">Аудит смет и договоров · строительство и капитальный ремонт</div>
+</footer>
+</body>
+</html>
