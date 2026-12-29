@@ -175,14 +175,22 @@
       }
       if(btn) btn.disabled=true;
       note.textContent='Отправляем…';
-      fetch(rf.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-        .then(function(r){ return r.json().then(function(j){return {ok:r.ok,j:j};}).catch(function(){return {ok:r.ok,j:null};}); })
-        .then(function(res){
-          var j=res.j||{};
-          if(!res.ok||j.success===false||j.success==='false') throw 0;
-          rf.reset();
-          note.textContent='Спасибо! Отзыв отправлен на проверку и появится на сайте после модерации.';
-        })
+      function postReview(url,payload){
+        return fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+          .then(function(r){ return r.json().then(function(j){return {ok:r.ok,j:j};}).catch(function(){return {ok:r.ok,j:null};}); })
+          .then(function(res){
+            var j=res.j||{};
+            if(!res.ok||j.success===false||j.success==='false') throw 0;
+          });
+      }
+      function doneReview(){
+        rf.reset();
+        note.textContent='Спасибо! Отзыв отправлен на проверку и появится на сайте после модерации.';
+      }
+      var review={kind:'review',name:data.name,rating:data.rating,text:data.text,contact:data.contact==='не указан'?'':data.contact,page:data.page,website:(rf.elements.website&&rf.elements.website.value)||''};
+      postReview('https://chat.yavai.ru/api/brief',review)
+        .then(doneReview)
+        .catch(function(){ var ep=(rf.dataset.endpoint||'').trim(); if(!ep) throw 0; return postReview(ep,data).then(doneReview); })
         .catch(fail)
         .then(function(){ if(btn) btn.disabled=false; });
     });
@@ -223,18 +231,28 @@
       note.innerHTML='Не получилось отправить автоматически. Напишите на <a href="mailto:hello@yavai.ru">hello@yavai.ru</a>.';
       viaMail();
     }
+    // Сначала свой обработчик на chat.yavai.ru (копия на почту, уведомление в Telegram, подтверждение клиенту).
+    // Если он недоступен — прежний FormSubmit на hello@yavai.ru, затем запасной путь mailto.
+    var own='https://chat.yavai.ru/api/brief';
     var ep=(f.dataset.endpoint||'').trim();
-    if(!ep){ fail(); return; }
+    function post(url,payload){
+      return fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){ return r.json().then(function(j){return {ok:r.ok,j:j};}).catch(function(){return {ok:r.ok,j:null};}); })
+        .then(function(res){
+          var j=res.j||{};
+          if(!res.ok||j.success===false||j.success==='false') throw 0;
+        });
+    }
+    function done(){
+      f.reset();
+      note.textContent='Спасибо, заявка получена. Ответим в течение 2 часов в рабочее время (9:00–21:00 МСК): уточним задачу и пришлём предложение.';
+    }
     if(btn) btn.disabled=true;
     note.textContent='Отправляем…';
-    fetch(ep,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-      .then(function(r){ return r.json().then(function(j){return {ok:r.ok,j:j};}).catch(function(){return {ok:r.ok,j:null};}); })
-      .then(function(res){
-        var j=res.j||{};
-        if(!res.ok||j.success===false||j.success==='false') throw 0;
-        f.reset();
-        note.textContent='Спасибо, заявка ушла. Ответим в течение дня.';
-      })
+    var brief={name:data.name,contact:data.contact,need:data.need,msg:data.msg,source:data.source,page:data.page,kind:'brief',website:(f.elements.website&&f.elements.website.value)||''};
+    post(own,brief)
+      .then(done)
+      .catch(function(){ if(!ep) throw 0; return post(ep,data).then(done); })
       .catch(fail)
       .then(function(){ if(btn) btn.disabled=false; });
   });
