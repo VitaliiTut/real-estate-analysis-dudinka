@@ -347,6 +347,50 @@
   @media (max-width: 600px) {
     .contact .wrap > p:nth-of-type(2) { align-self: stretch; width: 100%; }
   }
+  /* Образец заключения */
+  .sample-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 56px; align-items: end; margin-bottom: 36px; }
+  .sample-copy { margin: 0; max-width: 760px; font-size: 18px; line-height: 1.6; }
+  .sample-copy .mono, .sample-facts strong { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .sample-download { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+  .sample-download small { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: center; }
+  .sample-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 32px; border-top: 1px solid var(--navy); border-bottom: 1px solid var(--navy); }
+  .sample-facts div { padding: 14px 20px; border-left: 1px solid rgba(15,39,66,.22); min-width: 0; }
+  .sample-facts div:first-child { border-left: 0; padding-left: 0; }
+  .sample-facts dt { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .sample-facts dd { margin: 4px 0 0; }
+  .sample-facts strong { display: block; font-size: 25px; line-height: 1.25; font-weight: 600; color: var(--navy); letter-spacing: -.04em; white-space: nowrap; }
+  .sample-sheets {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px;
+    padding: 32px; border: 1px solid var(--navy); border-top: 4px solid var(--navy); border-radius: 2px;
+    background-color: #fff;
+    background-image: linear-gradient(rgba(15,39,66,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(15,39,66,.055) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .sample-sheet { margin: 0; min-width: 0; background: #fff; border: 1px solid rgba(15,39,66,.55); box-shadow: 6px 6px 0 rgba(15,39,66,.09); transition: transform .15s, border-color .15s; }
+  .sample-sheet:hover, .sample-sheet:focus-within { transform: translateY(-3px); border-color: var(--orange); }
+  .sample-sheet a { display: block; line-height: 0; }
+  .sample-sheet img { display: block; width: 100%; height: auto; }
+  .sample-sheet figcaption { padding: 11px 12px; border-top: 1px solid rgba(15,39,66,.3); font-family: var(--mono); font-size: 12px; line-height: 1.45; color: var(--navy); }
+  @media (max-width: 850px) {
+    .sample-head { grid-template-columns: 1fr; gap: 20px; margin-bottom: 28px; }
+    .sample-download { align-items: flex-start; }
+    .sample-sheets { padding: 22px; gap: 16px; }
+  }
+  @media (max-width: 600px) {
+    .sample-head { margin-bottom: 24px; }
+    .sample-copy { font-size: 15.5px; }
+    .sample-download { width: 100%; align-items: stretch; }
+    .sample-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 24px; }
+    .sample-facts div, .sample-facts div:first-child { padding: 12px 10px; }
+    .sample-facts div:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .sample-facts div:nth-child(n+3) { border-top: 1px solid rgba(15,39,66,.22); }
+    .sample-facts strong { font-size: 21px; }
+    .sample-sheets { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 16px; scrollbar-width: thin; }
+    .sample-sheet { flex: 0 0 88%; scroll-snap-align: start; box-shadow: none; }
+    .sample-sheet:hover, .sample-sheet:focus-within { transform: none; }
+  }
+  .sample-swipe { display: none; margin: 10px 0 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  @media (max-width: 600px) { .sample-swipe { display: block; } }
 </style>
 </head>
 <body>
@@ -373,7 +417,7 @@
       </ul>
       <div class="actions">
         <a class="btn" href="mailto:hello@yavai.ru?subject=%D0%90%D1%83%D0%B4%D0%B8%D1%82%20%D1%81%D0%BC%D0%B5%D1%82%20%D0%B8%20%D0%B4%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%BE%D0%B2">Направить пакет документов</a>
-        <a class="btn btn-ghost" href="#example">Пример разбора</a>
+        <a class="btn btn-ghost" href="#sample">Образец заключения</a>
       </div>
       </div>
       <div class="doc-wrap">
@@ -395,6 +439,48 @@
         </div>
     </div>
   </div>
+
+  <section id="sample" aria-labelledby="sample-title">
+    <div class="wrap">
+      <div class="sample-head">
+        <div>
+          <h2 id="sample-title">Образец заключения</h2>
+          <p class="sample-copy">Полный построчный разбор закупки ПАО&nbsp;«МОЭК»: переустройство инженерных коммуникаций в Москве на Кронштадтском бульваре. Каждое замечание сопровождается цитатой из документации, оценкой финансового риска и рекомендацией.</p>
+        </div>
+        <div class="sample-download">
+          <a class="btn" href="samples/obrazec-audit-smety-kronshtadtskiy.pdf" download="obrazec-audit-smety-kronshtadtskiy.pdf">Скачать образец (PDF)</a>
+          <small>PDF · 8 страниц · 368 КБ</small>
+        </div>
+      </div>
+      <dl class="sample-facts">
+        <div><dt>НМЦК закупки</dt><dd><strong>132,9 млн ₽</strong></dd></div>
+        <div><dt>Выявлено замечаний</dt><dd><strong>12</strong></dd></div>
+        <div><dt>Проверено позиций сметы</dt><dd><strong>16 из 16</strong></dd></div>
+        <div><dt>Объём заключения</dt><dd><strong>8 страниц</strong></dd></div>
+      </dl>
+      <div class="sample-sheets" tabindex="0" role="region" aria-label="Листы образца заключения">
+        <figure class="sample-sheet">
+          <a href="samples/obrazec-audit-smety-kronshtadtskiy.pdf#page=1" target="_blank" rel="noopener" aria-label="Открыть лист 1 образца заключения в PDF">
+            <img src="samples/obrazec-list-01.webp" width="900" height="1273" loading="lazy" decoding="async" alt="Первая страница образца заключения со сводной матрицей двенадцати замечаний">
+          </a>
+          <figcaption>Лист 01 — сводная матрица</figcaption>
+        </figure>
+        <figure class="sample-sheet">
+          <a href="samples/obrazec-audit-smety-kronshtadtskiy.pdf#page=2" target="_blank" rel="noopener" aria-label="Открыть лист 2 образца заключения в PDF">
+            <img src="samples/obrazec-list-02.webp" width="900" height="1273" loading="lazy" decoding="async" alt="Карточки замечаний с цитатами из документации, расчётами и рекомендациями">
+          </a>
+          <figcaption>Лист 02 — карточки замечаний</figcaption>
+        </figure>
+        <figure class="sample-sheet">
+          <a href="samples/obrazec-audit-smety-kronshtadtskiy.pdf#page=7" target="_blank" rel="noopener" aria-label="Открыть лист 7 образца заключения в PDF">
+            <img src="samples/obrazec-list-07.webp" width="900" height="1273" loading="lazy" decoding="async" alt="Построчная ведомость проверки позиций сметы">
+          </a>
+          <figcaption>Лист 07 — построчная ведомость</figcaption>
+        </figure>
+      </div>
+      <p class="sample-swipe">Листайте в сторону, чтобы увидеть другие листы →</p>
+    </div>
+  </section>
 
   <section class="alt" id="check">
     <div class="wrap">
