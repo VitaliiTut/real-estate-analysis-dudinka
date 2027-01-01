@@ -637,6 +637,12 @@ header.top .mnav .top-btn { width: calc(100% - 40px); margin: 0 20px; padding: 1
  .process-step h3.process-title { margin: 0 0 4px; }
  .prices-table td { padding-left: 12px; }
 }
+
+/* Chat button on the homepage */
+.yavchat-widget .yavchat-toggle { background: #0F2742; border-color: #0F2742; color: #fff; box-shadow: 0 8px 24px rgba(15,39,66,.22); }
+.yavchat-widget .yavchat-toggle:hover { background: #C44208; border-color: #C44208; color: #fff; }
+.yavchat-widget .yavchat-toggle:focus-visible { outline: 3px solid #E8590C; outline-offset: 3px; }
+.yavchat-widget .yavchat-badge { background: #C44208; border-color: #fff; }
 </style>
 </head>
 <body>
@@ -845,10 +851,6 @@ header.top .mnav .top-btn { width: calc(100% - 40px); margin: 0 20px; padding: 1
               <td>по задаче</td>
             </tr>
             <tr>
-              <th>Сайт для салона красоты или мастера</th>
-              <td>от 25&nbsp;000&nbsp;₽</td>
-            </tr>
-            <tr>
               <th>Правки после двух недель</th>
               <td>разово, по согласованию</td>
             </tr>
@@ -861,7 +863,6 @@ header.top .mnav .top-btn { width: calc(100% - 40px); margin: 0 20px; padding: 1
               <form id="brief-form" novalidate data-mailto="hello@yavai.ru" data-endpoint="https://formsubmit.co/ajax/hello@yavai.ru">
         <fieldset class="chips">
           <legend>Что нужно</legend>
-          <label><input type="checkbox" name="need" value="Сайт для салона"><span>Сайт для салона</span></label>
           <label><input type="checkbox" name="need" value="Сайт"><span>Сайт</span></label>
           <label><input type="checkbox" name="need" value="Telegram-бот"><span>Telegram-бот</span></label>
           <label><input type="checkbox" name="need" value="Автоматизация"><span>Автоматизация</span></label>
