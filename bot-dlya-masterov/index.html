@@ -6,7 +6,7 @@
 <title>Бот для службы мастеров — студия Yav' AI</title>
 <meta name="description" content="Цена до выезда и сообщение клиенту, если мастер задерживается. Для служб мастеров в Тюмени. Демо 15 минут — это демо.">
 <link rel="canonical" href="https://yavai.ru/bot-dlya-masterov/">
-<meta name="theme-color" content="#07090D">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://yavai.ru/bot-dlya-masterov/">
@@ -27,10 +27,10 @@
 <link rel="icon" href="../img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="preload" href="../fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/theme.css">
-<link rel="stylesheet" href="../css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../css/engineering.css">
 <link rel="stylesheet" href="page.css">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -51,19 +51,23 @@
 
 <p class="example-bar" role="note">Пример продукта студии Yav'&nbsp;AI. Хотите такого бота для своего бизнеса — <a href="mailto:hello@yavai.ru">напишите</a>.</p>
 
-<header class="nav" id="top">
-  <div class="wrap nav-in">
-    <a class="logo" href="../" aria-label="Yav' AI — на главную"><span class="logo-mark" aria-hidden="true"></span>Yav'&nbsp;AI</a>
-    <nav class="nav-links" aria-label="Разделы">
-      <a href="#bot">Как выглядит бот</a><a href="#connect">Как подключаемся</a><a href="#packages">Пакеты</a><a href="#pilot">Пилот</a><a href="#faq">Вопросы</a>
+<header class="top" id="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../">Yav' AI</a>
+    <nav class="top-nav" aria-label="Основное меню">
+      <a href="../">Главная</a><a href="/audit/">Аудит смет</a><a href="#bot">Как выглядит бот</a><a href="#connect">Как подключаемся</a><a href="#packages">Пакеты</a><a href="#pilot">Пилот</a><a href="#faq">Вопросы</a>
     </nav>
-    <a class="btn btn-ghost btn-s nav-cta" href="mailto:hello@yavai.ru?subject=%D0%94%D0%B5%D0%BC%D0%BE%20%D0%B1%D0%BE%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%BB%D1%83%D0%B6%D0%B1%D1%8B%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%BE%D0%B2">Демо, 15&nbsp;минут</a>
+    <div class="top-actions">
+      <a class="top-btn" href="mailto:hello@yavai.ru?subject=%D0%94%D0%B5%D0%BC%D0%BE%20%D0%B1%D0%BE%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%BB%D1%83%D0%B6%D0%B1%D1%8B%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%BE%D0%B2">Написать нам</a>
+    </div>
     <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+    <nav class="mnav" id="mnav" aria-label="Мобильное меню" hidden>
+      <ul>
+        <li><a href="../">Главная</a></li><li><a href="/audit/">Аудит смет</a></li><li><a href="#bot">Как выглядит бот</a></li><li><a href="#connect">Как подключаемся</a></li><li><a href="#packages">Пакеты</a></li><li><a href="#pilot">Пилот</a></li><li><a href="#faq">Вопросы</a></li>
+      </ul>
+      <a class="top-btn" href="mailto:hello@yavai.ru?subject=%D0%94%D0%B5%D0%BC%D0%BE%20%D0%B1%D0%BE%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%BB%D1%83%D0%B6%D0%B1%D1%8B%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%BE%D0%B2">Написать нам</a>
+    </nav>
   </div>
-  <nav class="mnav" id="mnav" aria-label="Меню" hidden>
-    <a href="#bot">Как выглядит бот</a><a href="#connect">Как подключаемся</a><a href="#packages">Пакеты</a><a href="#pilot">Пилот</a><a href="#faq">Вопросы</a>
-    <a class="btn btn-main" href="mailto:hello@yavai.ru?subject=%D0%94%D0%B5%D0%BC%D0%BE%20%D0%B1%D0%BE%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%BB%D1%83%D0%B6%D0%B1%D1%8B%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%BE%D0%B2">Написать на почту — демо, 15&nbsp;минут</a>
-  </nav>
 </header>
 
 <main id="main">
@@ -249,16 +253,23 @@
 
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <a class="logo" href="../"><span class="logo-mark" aria-hidden="true"></span>Yav'&nbsp;AI</a>
-    <p>Сайты, Telegram-боты, автоматизация, ИИ и приложения для бизнеса</p>
-    <nav class="foot-links" aria-label="Мы в сети">
+<footer>
+  <div class="footer-wrap">
+    <div class="footer-top">
+      <a class="footer-brand" href="/">Yav' AI</a>
+      <span class="footer-desc">Аудит смет и договоров&nbsp;· Сайты, боты и автоматизация для бизнеса</span>
+    </div>
+    <div class="footer-links">
+      <a href="/">Главная</a>
+      <a href="/audit/">V2-Аудит</a>
+      <a href="/telegram-bot-dlya-biznesa/">Telegram-бот для бизнеса</a>
+      <a href="/ii-assistent-dlya-zayavok/">ИИ-ассистент для заявок</a>
+      <a href="/sajt-dlya-salona-krasoty/">Сайт для салона красоты</a>
       <a href="mailto:hello@yavai.ru">hello@yavai.ru</a>
-      <a href="https://x.com/VitaliiTut" rel="me noopener noreferrer">X</a>
-      <a href="https://kwork.ru/website-development/55622884/sdelayu-lending-gde-za-5-sekund-ponyatna-usluga-i-est-zayavka" rel="me noopener noreferrer">Kwork</a>
-    </nav>
-    <p class="end"><a href="../privacy/">Политика конфиденциальности</a> · © Yav' AI, 2026</p>
+      <a href="https://x.com/VitaliiTut" rel="me noopener noreferrer">X&nbsp;@VitaliiTut</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+    </div>
+    <div class="footer-bottom">© Yav' AI, 2027</div>
   </div>
 </footer>
 
