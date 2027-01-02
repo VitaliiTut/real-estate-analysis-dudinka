@@ -96,7 +96,8 @@
   .doc-risk-label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; color: var(--navy); }
   .doc-amount { display: block; font-family: var(--mono); font-size: 37px; line-height: 1.25; font-weight: 600; letter-spacing: -.055em; color: var(--orange-ink); white-space: nowrap; }
   .doc-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--navy); padding: 14px 0 16px; font-family: var(--mono); font-size: 13px; }
-  .doc-foot a { color: var(--navy); text-decoration: none; border: 1px solid var(--navy); padding: 4px 10px; border-radius: 2px; font-weight: 500; }
+  .doc-foot { flex-wrap: wrap; }
+  .doc-foot a { white-space: nowrap; color: var(--navy); text-decoration: none; border: 1px solid var(--navy); padding: 4px 10px; border-radius: 2px; font-weight: 500; }
   .doc-foot a:hover { background: var(--navy); color: #fff; }
 
   section { padding: 76px 0; background: #fff; border-bottom: 1px solid var(--navy); counter-increment: section; }
