@@ -399,6 +399,19 @@
   @media (max-width: 600px) { .sample-swipe { display: block; } }
   footer a { color: var(--navy); text-decoration: none; }
   footer a:hover { color: var(--orange-ink); text-decoration: underline; }
+  .audit-disclaimer { margin: 16px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); max-width: 680px; }
+  .example-group { margin-bottom: 28px; }
+  .example-group .ledger-head h3 { color: #fff; margin: 0; font-size: 14px; line-height: 1.4; text-transform: none; }
+  #example .sum-value { white-space: normal; overflow-wrap: normal; font-size: 17px; }
+  .doc .doc-amount { white-space: normal; font-size: 26px; }
+  @media (max-width: 900px) {
+    .example-group .ledger-head { padding: 14px 16px; }
+    .example-group .ledger-head > h3 { margin: 0; }
+  }
+  @media (max-width: 850px) {
+    .example-group .ledger-head { display: block; }
+    .example-group .ledger-head > span { display: none; }
+  }
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -430,7 +443,8 @@
     <div class="wrap hero-inner">
       <div class="hero-copy">
       <h1>Проверка смет, договоров и тендерной документации до подачи заявки</h1>
-      <p class="lead">Сверяем сметы с проектной документацией, ведомостями объёмов и проектом контракта. В разборе указываем замечания с оценкой финансового риска и ссылками на пункты документов.</p>
+      <p class="lead">Пересчитываем локальные сметы и сводный сметный расчёт, сверяем объёмы с техническим заданием. В разборе указываем, какие проверки выполнены.</p>
+      <p class="audit-disclaimer">Разбор носит консультационный характер и не заменяет государственную экспертизу проектной документации и проверку достоверности определения сметной стоимости.</p>
       <ul class="scope">
         <li>Вся Россия</li>
         <li>Строительство и капитальный ремонт</li>
@@ -445,15 +459,15 @@
         <aside class="doc" aria-label="V2-Аудит · Разбор">
           <div class="doc-head">V2-Аудит · Разбор</div>
           <div class="doc-body">
-            <p class="doc-title">Замечание. Состав материалов заказчика</p>
-            <p class="doc-quote">Перечень материалов, которые передаёт заказчик, уточняется только при заключении договора. При этом стоимость оборудования и материалов <mark>уже включена в начальную цену</mark>.</p>
+            <p class="doc-title">Материалы и оборудование, передаваемые заказчиком</p>
+            <p class="doc-quote">По техническому заданию часть материалов поставляет заказчик. Состав расценок не раскрыт, поэтому <mark>неясно, учтены ли эти материалы в цене</mark>.</p>
             <div class="doc-risk">
-              <span class="doc-risk-label">Финансовый риск по оборудованию</span>
-              <strong class="doc-amount">40–50&nbsp;% НМЦК</strong>
+              <span class="doc-risk-label">Статус</span>
+              <strong class="doc-amount">Вопрос к заказчику</strong>
             </div>
             <div class="doc-foot">
-              <span>Сводный сметный расчёт</span>
-              <a href="samples/obrazec-audit-smety.pdf#page=2" target="_blank" rel="noopener">Образец, лист 2</a>
+              <span>ТЗ, п.&nbsp;2.3.1</span>
+              <a href="samples/obrazec-audit-smety.pdf#page=1" target="_blank" rel="noopener">Образец, лист 1</a>
             </div>
           </div>
         </aside>
@@ -466,35 +480,35 @@
       <div class="sample-head">
         <div>
           <h2 id="sample-title">Образец разбора</h2>
-          <p class="sample-copy">Сокращённый разбор открытой закупки на переустройство инженерных сетей. Представлены сводная матрица замечаний, подробный разбор с рекомендациями и построчная ведомость проверки сметы.</p>
+          <p class="sample-copy">Краткий разбор открытой закупки на переустройство инженерных сетей: паспорт проверки, отдельные разделы по смете и проекту договора, вопросы к заказчику и арифметическая сверка. Каждое замечание содержит источник и пояснение.</p>
         </div>
         <div class="sample-download">
           <a class="btn" href="samples/obrazec-audit-smety.pdf" download="obrazec-audit-smety.pdf">Скачать образец (PDF)</a>
-          <small>PDF · 5 страниц · 225 КБ</small>
+          <small>PDF · 4 страницы · 132 КБ</small>
         </div>
       </div>
       <dl class="sample-facts sample-facts-two">
-        <div><dt>Выявлено замечаний</dt><dd><strong>12</strong></dd></div>
-        <div><dt>Проверено позиций сметы</dt><dd><strong>16 из 16</strong></dd></div>
+        <div><dt>Приведено замечаний</dt><dd><strong>5</strong></dd></div>
+        <div><dt>Арифметически пересчитано позиций</dt><dd><strong>16 из 16</strong></dd></div>
       </dl>
       <div class="sample-sheets" tabindex="0" role="region" aria-label="Листы образца разбора">
         <figure class="sample-sheet">
           <a href="samples/obrazec-audit-smety.pdf#page=1" target="_blank" rel="noopener" aria-label="Открыть лист 1 образца разбора в PDF">
-            <img src="samples/obrazec-anonim-list-01.webp" width="900" height="1273" loading="lazy" decoding="async" alt="Первая страница образца разбора со сводной матрицей двенадцати замечаний">
+            <img src="samples/obrazec-razbor-list-01.webp" width="900" height="1273" loading="lazy" decoding="async" alt="Паспорт проверки и вопросы к заказчику по сметной документации">
           </a>
-          <figcaption>Лист 01 — сводная матрица</figcaption>
+          <figcaption>Лист 01 — паспорт проверки и замечания к смете</figcaption>
         </figure>
         <figure class="sample-sheet">
           <a href="samples/obrazec-audit-smety.pdf#page=2" target="_blank" rel="noopener" aria-label="Открыть лист 2 образца разбора в PDF">
-            <img src="samples/obrazec-anonim-list-02.webp" width="900" height="1273" loading="lazy" decoding="async" alt="Два замечания полностью, с изложением документов, расчётами и рекомендациями, и сокращённые карточки следующих замечаний">
+            <img src="samples/obrazec-razbor-list-02.webp" width="900" height="1273" loading="lazy" decoding="async" alt="Замечания к сметной документации и проекту договора">
           </a>
-          <figcaption>Лист 02 — карточки замечаний</figcaption>
+          <figcaption>Лист 02 — смета и условия договора</figcaption>
         </figure>
         <figure class="sample-sheet">
           <a href="samples/obrazec-audit-smety.pdf#page=4" target="_blank" rel="noopener" aria-label="Открыть лист 4 образца разбора в PDF">
-            <img src="samples/obrazec-anonim-list-04.webp" width="900" height="1273" loading="lazy" decoding="async" alt="Построчная ведомость проверки позиций сметы">
+            <img src="samples/obrazec-razbor-list-04.webp" width="900" height="1273" loading="lazy" decoding="async" alt="Арифметическая сверка позиций локальных смет с шифрами расценок">
           </a>
-          <figcaption>Лист 04 — построчная ведомость</figcaption>
+          <figcaption>Лист 04 — арифметическая сверка</figcaption>
         </figure>
       </div>
       <p class="sample-swipe">Листайте в сторону, чтобы увидеть другие листы →</p>
@@ -504,15 +518,15 @@
   <section class="alt" id="check">
     <div class="wrap">
       <h2>Что проверяем</h2>
-      <p class="sec-note">Предмет проверки — документы открытой закупки: сметы, проект контракта, техническое задание и проектная документация.</p>
+      <p class="sec-note">Проверяем сметы, техническое задание и проект договора. Если представлены ведомости объёмов работ и проектная документация, сверяем объёмы также с ними и проверяем индексы и понижающие коэффициенты.</p>
       <div class="grid">
         <article class="card">
           <h3>Сметы и объёмы</h3>
-          <p>Соответствие объёмов локальных смет проектной документации и ведомостям объёмов работ. Позиции с нулевой ценой, замена материалов и расхождения в количестве.</p>
+          <p>Арифметика локальных смет, соответствие объёмов техническому заданию. Позиции с нулевой ценой, замена материалов и расхождения в количестве.</p>
         </article>
         <article class="card">
           <h3>Обоснование цены</h3>
-          <p>Индексы, НДС, понижающие коэффициенты и итоги сводных сметных расчётов. Отмечаем ошибки в заголовках смет и расхождения между указанными итогами и результатами пересчёта.</p>
+          <p>Итоги сводных сметных расчётов и НДС; индексы и понижающие коэффициенты — при наличии исходных документов. Отмечаем ошибки в заголовках смет и расхождения между указанными итогами и результатами пересчёта.</p>
         </article>
         <article class="card">
           <h3>Проект контракта</h3>
@@ -529,7 +543,7 @@
   <section id="how">
     <div class="wrap">
       <h2>Как проходит работа</h2>
-      <p class="sec-note">Пакет можно направить на hello@yavai.ru или ответным письмом. Документы используем только для разбора и никому не передаём. Соглашение о конфиденциальности подписываем по желанию заказчика.</p>
+      <p class="sec-note">Пакет можно направить на hello@yavai.ru или ответным письмом. Документы используем только для подготовки разбора и не публикуем; по желанию подписываем соглашение о конфиденциальности.</p>
       <ol class="steps">
         <li>
           <span class="n">01</span>
@@ -539,12 +553,12 @@
         <li>
           <span class="n">02</span>
           <h3>1–2 рабочих дня</h3>
-          <p>Проводим сверку смет, договора и тендерной документации и готовим разбор.</p>
+          <p>Срок отсчитывается после согласования стоимости.</p>
         </li>
         <li>
           <span class="n">03</span>
           <h3>Вы получаете разбор</h3>
-          <p>Перечень замечаний с финансовым риском в рублях и указанием документов и пунктов.</p>
+          <p>Замечания со ссылками на пункты документов; сумма указывается, когда её можно рассчитать.</p>
         </li>
       </ol>
     </div>
@@ -556,49 +570,52 @@
         <h2>Пример разбора</h2>
         <span class="tag">Фрагмент, без указания закупки</span>
       </div>
-      <p class="sec-note">Четыре замечания из разборов открытых строительных закупок. Для публикации точные суммы заменены процентами или общим описанием.</p>
+      <p class="sec-note">Остальные замечания из того же образца; нумерация соответствует PDF. По вопросам к заказчику и условиям договора суммы потерь не рассчитывались.</p>
 
-      <div class="ledger">
-      <div class="ledger-head" aria-hidden="true"><span>№</span><span>Суть</span><span>Документ</span><span>Риск</span></div>
-      <article class="finding" id="finding-1">
-        <div class="finding-n">01</div>
-        <div class="finding-main">
-          <h3>Обеспечение исполнения контракта: в цифрах 30&nbsp;%, прописью «пять»</h3>
-          <p>Обеспечение рассчитывается от начальной (максимальной) цены контракта. Цифрами указано <mark>30&nbsp;%</mark>, в скобках написано «пять». Сумма в рублях в этом пункте не заполнена.</p>
-          <p><span class="lbl">Финансовый риск.</span> При обеспечении 30&nbsp;% вместо 5&nbsp;% подрядчику нужно заморозить в шесть раз больше средств или получить банковскую гарантию на большую сумму.</p>
-        </div>
-        <p class="finding-source"><span class="lbl">Источник.</span> Проект контракта.</p>
-        <div class="finding-sum"><span class="sum-about">разница</span><span class="sum-value">25&nbsp;% НМЦК</span></div>
-      </article>
+      <div class="ledger example-group">
+      <div class="ledger-head"><span></span><h3>1. Сметная документация</h3><span>Источник</span><span>Статус</span></div>
       <article class="finding" id="finding-2">
         <div class="finding-n">02</div>
         <div class="finding-main">
-          <h3>Индексы инфляции рассчитаны, но в таблице обоснования цены везде указана 1</h3>
-          <p>В тексте обоснования начальной цены приведены фактический и прогнозный индексы инфляции. В таблице расчёта по всем строкам в обеих графах проставлена 1.</p>
-          <p><span class="lbl">Финансовый риск.</span> В расчёте не учтено удорожание работ по индексам самого заказчика. При твёрдой цене контракта эти расходы лягут на подрядчика.</p>
+          <h3>Добавка за крепление траншеи применена и к участку в канале</h3>
+          <p>Расценка 19.4-2-1 по ТСН-2001.19 является добавкой к бесканальной прокладке, но в смете применена <mark>на всю длину</mark>, включая участок в канале.</p>
+          <p><span class="lbl">Вопрос к заказчику.</span> На каком основании эта расценка применена к участку в канале?</p>
         </div>
-        <p class="finding-source"><span class="lbl">Источник.</span> Обоснование начальной (максимальной) цены контракта; проект контракта.</p>
-        <div class="finding-sum"><span class="sum-about">рост по индексам</span><span class="sum-value">до 10&nbsp;%</span></div>
+        <p class="finding-source"><span class="lbl">Источник.</span> Локальная смета № 1, поз. 1–3; ТЗ, таблица 1.</p>
+        <div class="finding-sum"><span class="sum-value">Требует уточнения</span></div>
       </article>
       <article class="finding" id="finding-3">
         <div class="finding-n">03</div>
         <div class="finding-main">
-          <h3>Непредвиденные затраты включены в цену, но оплачиваются по подтверждающим документам</h3>
-          <p>В обосновании цены и в смете контракта есть отдельная строка на непредвиденные затраты. Проект контракта предусматривает оплату этих средств подрядчику только на основании подтверждающих документов.</p>
-          <p><span class="lbl">Финансовый риск.</span> Резерв нельзя считать гарантированной оплатой, пока не определено, какие документы заказчик примет как подтверждение.</p>
+          <h3>Не ясен порядок оплаты строительного контроля и содержания службы заказчика</h3>
+          <p>Сводный сметный расчёт включает эти затраты в начальную цену. По имеющимся документам нельзя определить, получит ли подрядчик оплату этих затрат.</p>
+          <p><span class="lbl">Вопрос к заказчику.</span> Входят ли эти затраты в оплату подрядчику или исключаются из цены договора?</p>
         </div>
-        <p class="finding-source"><span class="lbl">Источник.</span> Проект контракта.</p>
-        <div class="finding-sum"><span class="sum-value">до 3&nbsp;% цены</span></div>
+        <p class="finding-source"><span class="lbl">Источник.</span> Сводный сметный расчёт, глава 3.</p>
+        <div class="finding-sum"><span class="sum-value">Требует уточнения</span></div>
       </article>
+      </div>
+      <div class="ledger example-group">
+      <div class="ledger-head"><span></span><h3>2. Проект договора и условия закупки</h3><span>Источник</span><span>Статус</span></div>
       <article class="finding" id="finding-4">
         <div class="finding-n">04</div>
         <div class="finding-main">
-          <h3>Аванс не предусмотрен, материалы приобретает подрядчик</h3>
-          <p>Работы выполняются из материалов подрядчика. Оплата производится только после подписания заказчиком документа о приёмке.</p>
-          <p><span class="lbl">Финансовый риск.</span> До получения первой оплаты подрядчику понадобятся собственные оборотные средства, в том числе на покупку трубопроводов.</p>
+          <h3>График производства работ не заполнен</h3>
+          <p>В графике указаны только номера этапов, без наименований и дат.</p>
+          <p><span class="lbl">Последствие.</span> Участник не может спланировать ресурсы и оценить риск просрочки.</p>
         </div>
-        <p class="finding-source"><span class="lbl">Источник.</span> Проект контракта.</p>
-        <div class="finding-sum"><span class="sum-about">аванс</span><span class="sum-value">0&nbsp;%</span></div>
+        <p class="finding-source"><span class="lbl">Источник.</span> Приложение № 2 к проекту договора; ТЗ, п. 2.5.</p>
+        <div class="finding-sum"><span class="sum-value">Условие договора</span></div>
+      </article>
+      <article class="finding" id="finding-5">
+        <div class="finding-n">05</div>
+        <div class="finding-main">
+          <h3>Смета в приложении к договору не заполнена</h3>
+          <p>В форме сметы нулевые итоги и ошибки ссылок, а наименование работ не соответствует сводному сметному расчёту.</p>
+          <p><span class="lbl">Что сделать.</span> До подписания договора заменить форму заполненной сметой по объекту.</p>
+        </div>
+        <p class="finding-source"><span class="lbl">Источник.</span> Приложение № 3 к проекту договора.</p>
+        <div class="finding-sum"><span class="sum-value">Условие договора</span></div>
       </article>
       </div>
     </div>
@@ -610,20 +627,20 @@
       <p class="sec-note">Рассматриваем только действующие открытые закупки.</p>
       <div class="terms">
         <article class="term">
-          <h3>С чего начать</h3>
-          <p>Получив пакет, сообщим стоимость и подтвердим срок до начала проверки.</p>
+          <h3>Разбор смет и договора</h3>
+          <p><strong>Состав:</strong> пересчёт всех позиций смет, сверка с ТЗ и проектом договора, перечень замечаний.</p>
+          <p><strong>Срок:</strong> 1–2 рабочих дня после согласования стоимости.</p>
+          <p><strong>Стоимость:</strong> по объёму пакета; сообщаем до начала проверки.</p>
         </article>
         <article class="term paid">
-          <h3>Платный полный разбор</h3>
-          <p>Включает:</p>
+          <h3>Расширенный разбор</h3>
+          <p>Дополнительно включает:</p>
           <ul>
-            <li>полная построчная ведомость расхождений локальных смет, ведомостей объёмов и технического задания;</li>
-            <li>готовые тексты запросов заказчику по каждому выявленному несоответствию;</li>
-            <li>проверка условий оплаты и рисков привлечения субподрядчиков до подачи заявки.</li>
+            <li>проверку рисков привлечения субподрядчиков до подачи заявки;</li>
+            <li>проекты запросов о разъяснении документации по выявленным несоответствиям с указанием срока их направления; если срок истёк — перечень вопросов для учёта в ценовом предложении.</li>
           </ul>
         </article>
       </div>
-      <p class="price-line">Стоимость — по объёму пакета.</p>
     </div>
   </section>
 </main>
@@ -631,9 +648,8 @@
 <section class="contact" id="contacts">
   <div class="wrap">
     <h2>Контакты</h2>
-    <p class="who">Алина Витальевна Морозова, помощник руководителя проекта · <span style="white-space:nowrap">V2-Аудит</span></p>
+    <p class="who">Алина Морозова, менеджер проекта V2-Аудит</p>
     <p><a href="mailto:hello@yavai.ru">hello@yavai.ru</a></p>
-    <p>По вашему желанию организуем разговор с руководителем проекта.</p>
   </div>
 </section>
 <footer>
