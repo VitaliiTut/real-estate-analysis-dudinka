@@ -15,7 +15,7 @@
   };
   var LABELS = {
     bot: 'Помощник Yav\u0027 AI',
-    operator: 'Марта · Yav\u0027 AI',
+    operator: 'Марта · ИИ-менеджер Yav\u0027 AI',
     visitor: 'Вы'
   };
   var MAX_CACHE = 150;
